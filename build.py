@@ -14,6 +14,9 @@ for k,n,alt in f:
 datos=open('a/avatares.json',encoding='utf-8').read().strip()
 json.loads(datos)
 assert '</script' not in datos
-out=t.replace('@@AÑOS@@',años).replace('@@FONDOS@@',h).replace('@@DATOS@@',datos)
+can=open('a/canciones.json',encoding='utf-8').read().strip()
+json.loads(can)
+assert '</script' not in can
+out=t.replace('@@CANCIONES@@',can).replace('@@AÑOS@@',años).replace('@@FONDOS@@',h).replace('@@DATOS@@',datos)
 open('index.html','w',encoding='utf-8').write(out)
 print(len(out))
