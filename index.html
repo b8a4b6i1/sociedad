@@ -16,8 +16,9 @@
 @font-face{font-family:'VT323';font-weight:400;font-display:swap;src:url(a/fonts/vt323-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Share Tech Mono';font-weight:400;font-display:swap;src:url(a/fonts/share-tech-mono-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Jacquard 12';font-weight:400;font-display:swap;src:url(a/fonts/jacquard-12-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Grenze Gotisch';font-weight:600;font-display:swap;src:url(a/fonts/grenze-gotisch-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'JB';font-weight:100 800;font-display:swap;src:url(a/fonts/jetbrains-mono-var.woff2) format('woff2')}
-:root{--lime:#9dff1f;--mag:#ff2bd6;--cyan:#19e6ff;--txt:#f2f2f2;--dim:#c4cbb8;--bg:#000;--px:#9dff1f;--osc:#1a1030;--cm:#ff2bd6;--tx:#f2f2f2;--titulo:'Jacquard 12','Pixelify Sans',monospace}
+:root{--lime:#9dff1f;--mag:#ff2bd6;--cyan:#19e6ff;--txt:#f2f2f2;--dim:#c4cbb8;--bg:#000;--px:#9dff1f;--osc:#1a1030;--cm:#ff2bd6;--tx:#f2f2f2;--titulo:'Jacquard 12','Pixelify Sans',monospace;--titulo-leg:'Grenze Gotisch','Jacquard 12',serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--txt);font:16px/1.65 'Share Tech Mono',monospace;cursor:default;-webkit-tap-highlight-color:transparent;
@@ -131,6 +132,9 @@ input::placeholder{color:#b3b3b3;opacity:1}
  .carnet{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
  .fondos{grid-template-columns:1fr 1fr}
 }
+/* Jacquard 12 es la tipografía de los títulos. Donde pierde legibilidad (pantallas muy angostas, lectura fácil) se usa Grenze Gotisch */
+@media(max-width:420px){h1{font-family:var(--titulo-leg);font-weight:600;font-size:clamp(32px,10vw,40px)}}
+html[data-lectura=tdah] h1{font-family:var(--titulo-leg);font-weight:600}
 /* lectura fácil */
 html[data-lectura=tdah] body{font-size:18px;line-height:1.9;animation:none;background-image:none;background-color:#14102a}
 html[data-lectura=tdah] body::before{display:none}
@@ -332,7 +336,7 @@ function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   cx.textBaseline='top'; cx.fillStyle=v('--px'); cx.font='700 46px JB'; cen('SOCIEDAD DE APRECIO',170); cen('A JIRAFA ARDIENDO',228);
   cx.fillStyle=v('--osc'); cx.fillRect(220,330,640,640);
   cnDibujaAv(cx,a,236,346,38);
-  cx.fillStyle=v('--px'); var fs=130, t=nom||'tu nombre'; cx.font=fs+'px "Jacquard 12"'; while(cx.measureText(t).width>900&&fs>60){ fs-=6; cx.font=fs+'px "Jacquard 12"'; }
+  cx.fillStyle=v('--px'); var fs=130, t=nom||'tu nombre', fam=t.length>16?'600 FSpx "Grenze Gotisch"':'FSpx "Jacquard 12"', ft=function(){ return fam.replace('FS',fs); }; cx.font=ft(); while(cx.measureText(t).width>900&&fs>60){ fs-=6; cx.font=ft(); }
   cen(t,1030);
   cx.fillStyle=v('--cm'); cx.font='700 50px JB'; cen('soci+ n.º '+cnCodigo(),1200);
   cx.fillStyle=v('--tx'); cx.font='400 36px JB';
@@ -362,7 +366,7 @@ function carnet(){
         .catch(function(){ cnPinta(); est.textContent='no pudimos asignar tu número ahora. te dejamos el carnet sin número; inténtalo más tarde.'; cnBajar(); })
         .then(function(){ b.disabled=false; });
     });
-    if(document.fonts&&document.fonts.load) Promise.all(['700 46px JB','400 36px JB','130px "Jacquard 12"'].map(function(f){ return document.fonts.load(f); })).then(function(){ cnPinta(); });
+    if(document.fonts&&document.fonts.load) Promise.all(['700 46px JB','400 36px JB','130px "Jacquard 12"','600 130px "Grenze Gotisch"'].map(function(f){ return document.fonts.load(f); })).then(function(){ cnPinta(); });
   }
   cnPinta();
 }
