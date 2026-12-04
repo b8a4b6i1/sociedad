@@ -18,11 +18,11 @@
 @font-face{font-family:'Jacquard 12';font-weight:400;font-display:swap;src:url(a/fonts/jacquard-12-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'Grenze Gotisch';font-weight:600;font-display:swap;src:url(a/fonts/grenze-gotisch-latin-600-normal.woff2) format('woff2')}
 @font-face{font-family:'JB';font-weight:100 800;font-display:swap;src:url(a/fonts/jetbrains-mono-var.woff2) format('woff2')}
-:root{--lime:#9dff1f;--mag:#ff2bd6;--cyan:#19e6ff;--txt:#f2f2f2;--dim:#c4cbb8;--bg:#000;--px:#9dff1f;--osc:#1a1030;--cm:#ff2bd6;--tx:#f2f2f2;--titulo:'Jacquard 12','Pixelify Sans',monospace;--titulo-leg:'Grenze Gotisch','Jacquard 12',serif}
+:root{--lime:#fff;--mag:#a8a8a8;--cyan:#d9d9d9;--txt:#f2f2f2;--dim:#c4c4c4;--bg:#000;--px:#fff;--osc:#1a1a1a;--cm:#a8a8a8;--tx:#f2f2f2;--titulo:'Jacquard 12','Pixelify Sans',monospace;--titulo-leg:'Grenze Gotisch','Jacquard 12',serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--txt);font:16px/1.65 'Share Tech Mono',monospace;cursor:default;-webkit-tap-highlight-color:transparent;
- background-color:#1a1030;background-image:radial-gradient(60% 45% at 15% 20%,#ff4fa3 0%,transparent 70%),radial-gradient(55% 50% at 85% 15%,#2f6bff 0%,transparent 70%),radial-gradient(60% 55% at 70% 75%,#ff9a2f 0%,transparent 70%),radial-gradient(55% 55% at 20% 85%,#22d36a 0%,transparent 70%),radial-gradient(40% 40% at 50% 50%,#a14bff 0%,transparent 75%);
+ background-color:#161616;background-image:radial-gradient(60% 45% at 15% 20%,#8a8a8a 0%,transparent 70%),radial-gradient(55% 50% at 85% 15%,#4d4d4d 0%,transparent 70%),radial-gradient(60% 55% at 70% 75%,#b5b5b5 0%,transparent 70%),radial-gradient(55% 55% at 20% 85%,#6a6a6a 0%,transparent 70%),radial-gradient(40% 40% at 50% 50%,#9c9c9c 0%,transparent 75%);
  background-size:140% 140%;background-attachment:fixed;animation:wall 40s ease-in-out infinite alternate}
 @keyframes wall{0%{background-position:0 0}100%{background-position:100% 100%}}
 body::before{content:'';position:fixed;top:34px;left:0;right:0;height:90px;background:url(a/nube.svg) 6% 0/auto 56px no-repeat,url(a/nube.svg) 70% 18px/auto 72px no-repeat;image-rendering:pixelated;pointer-events:none;z-index:0}
@@ -53,8 +53,8 @@ main{position:relative;z-index:1;padding:20px 8px 40px}
 .win-body{display:block}
 .pasos{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;border-bottom:3px solid var(--lime);scrollbar-width:none}
 .pasos::-webkit-scrollbar{display:none}
-.pasos button{background:none;border:0;border-right:2px solid #2d3d0a;color:#7f9a35;font:19px 'VT323',monospace;letter-spacing:1px;padding:0 14px;min-height:48px;white-space:nowrap;cursor:pointer}
-.pasos button[aria-selected=true]{color:var(--lime);background:#0c1500}
+.pasos button{background:none;border:0;border-right:2px solid #333;color:#9c9c9c;font:19px 'VT323',monospace;letter-spacing:1px;padding:0 14px;min-height:48px;white-space:nowrap;cursor:pointer}
+.pasos button[aria-selected=true]{color:var(--lime);background:#161616}
 .pasos button[aria-selected=true]::before{content:'\25B6\00a0';font-size:13px}
 .pasos button:hover{color:var(--lime)}
 .pane{padding:20px 16px 18px;min-width:0}
@@ -70,8 +70,8 @@ p{margin:0 0 12px}
 /* botones */
 .btn{display:inline-block;background:#000;color:var(--lime);border:2px solid var(--lime);border-radius:10px;outline:2px solid var(--mag);outline-offset:2px;font:22px 'VT323',monospace;letter-spacing:1px;min-height:52px;padding:10px 18px;cursor:pointer;text-decoration:none;text-align:center}
 .btn:hover:not(:disabled){background:var(--lime);color:#000}
-.btn:disabled{opacity:.6;outline-color:#5b1650;cursor:default}
-.btn.sec{border-color:#5d7a1d;outline:none}
+.btn:disabled{opacity:.6;outline-color:#555;cursor:default}
+.btn.sec{border-color:#6b6b6b;outline:none}
 .nav{display:flex;gap:14px;justify-content:flex-end;margin-top:26px;flex-wrap:wrap}
 /* acta */
 .acta{border:2px solid var(--lime);background:#07090a;padding:16px 16px 6px;margin:0 0 6px}
@@ -87,7 +87,7 @@ input,select,textarea{width:100%;min-height:48px;background:#000;color:#fff;bord
 textarea{resize:vertical}
 input::placeholder{color:#b3b3b3;opacity:1}
 [aria-invalid=true]{border-color:var(--mag)}
-.cn-err{margin:4px 0 0;color:#ff7be8;font-size:15px}
+.cn-err{margin:4px 0 0;color:#d9d9d9;font-size:15px}
 .cn-aviso,.cn-ley,.dim{color:var(--dim);font-size:14px;line-height:1.55;margin:6px 0 0}
 .cn-sel{margin-top:14px;border:2px solid var(--lime)}
 .cn-sel summary{display:flex;align-items:center;gap:12px;margin:0;padding:8px 12px;min-height:56px;cursor:pointer;list-style:none}
@@ -97,7 +97,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .cn-grupos{padding:4px 12px 12px;max-height:340px;overflow:auto}
 .cn-cat{margin:12px 0 6px;font:18px 'VT323',monospace;color:var(--cyan);letter-spacing:1px}
 .cn-av{display:flex;flex-wrap:wrap;gap:6px}
-.cn-av button{width:52px;height:52px;padding:2px;background:var(--osc);border:2px solid #3a4a14;cursor:pointer}
+.cn-av button{width:52px;height:52px;padding:2px;background:var(--osc);border:2px solid #474747;cursor:pointer}
 .cn-av button[aria-checked=true]{border-color:var(--mag);box-shadow:0 0 0 2px var(--lime)}
 .cn-av canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
 #cn-lienzo{display:block;width:min(100%,270px);height:auto;aspect-ratio:9/16;border:3px solid var(--lime);box-shadow:5px 5px 0 rgba(0,0,0,.55);margin:0 auto}
@@ -105,7 +105,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
 #cn-estado,#lv-estado{min-height:1.6em;color:var(--cyan);font:19px 'VT323',monospace;letter-spacing:1px}
 #cn-bajar,#lv-enviar{width:100%;margin-top:16px}
 /* libro */
-.lv-m{border:2px solid #3a4a14;background:#07090a;padding:12px 14px;margin-bottom:12px}
+.lv-m{border:2px solid #474747;background:#07090a;padding:12px 14px;margin-bottom:12px}
 .lv-m p{margin:0;overflow-wrap:anywhere}
 .lv-f{margin-top:6px!important;color:var(--cyan);font-size:14px}
 .lv-form{margin-top:22px;border-top:3px solid var(--lime);padding-top:6px}
@@ -115,41 +115,30 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .fondo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--osc)}
 .fondo h2{margin:10px 0 4px}
 .fondo .dl{display:flex;gap:10px;flex-wrap:wrap}
-.fondo .dl a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:2px solid #5d7a1d;color:var(--lime);text-decoration:none;font:19px 'VT323',monospace}
+.fondo .dl a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:2px solid #6b6b6b;color:var(--lime);text-decoration:none;font:19px 'VT323',monospace}
 .fondo .dl a:hover{background:var(--lime);color:#000}
 /* setlist */
-.sl-bar{position:sticky;top:32px;z-index:5;background:#000;border:2px solid var(--lime);padding:10px 12px;margin:14px 0}
-.sl-t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:20px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
-.sl-pista{height:14px;border:2px solid var(--lime);margin:6px 0;background:#07090a}
-.sl-rel{height:100%;width:0;background:var(--mag)}
-.sl-bar.ok .sl-rel{background:var(--lime)}
-.sl-ver{min-height:44px!important;font-size:19px!important;margin-top:6px;padding:0 14px!important}
-.sl-msj{margin:0;min-height:1.5em;color:var(--cyan);font-size:15px}
-.sl-ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:0 0 14px}
-.sl-ctl label{font:19px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
-.sl-ctl select{width:auto;min-width:120px}
-.sl-grid{display:grid;gap:20px}
+.sl-bar{position:sticky;top:32px;z-index:5;background:#000;border:2px solid var(--lime);padding:10px 12px;margin:14px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:20px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
+.sl-grid{display:grid;gap:22px}
 .sl-h{margin:0 0 8px;font:22px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
-.sl-alb{border:2px solid #3a4a14;margin-bottom:8px;background:#07090a}
+.sl-alb{border:2px solid #474747;margin-bottom:8px;background:#07090a}
 .sl-alb summary{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;cursor:pointer;list-style:none;font:20px 'VT323',monospace;letter-spacing:1px;color:var(--cyan)}
 .sl-alb summary::-webkit-details-marker{display:none}
 .sl-alb summary::before{content:'\25B6';font-size:13px}
 .sl-alb[open] summary::before{content:'\25BC'}
 .sl-alb .n{margin-left:auto;color:var(--dim);font-size:17px}
 .sl-c{list-style:none;margin:0;padding:0 8px 8px}
-.sl-c li,.sl-l li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #1d2a07;min-height:48px}
+.sl-c li,.sl-l li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid #2a2a2a;min-height:48px}
 .sl-nom{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}
-.sl-d{color:var(--dim);font-size:15px;white-space:nowrap}
-.sl-b{min-width:44px;min-height:44px;background:#000;color:var(--lime);border:2px solid #5d7a1d;font:22px 'VT323',monospace;cursor:pointer;padding:0 6px}
+.sl-b{min-width:44px;min-height:44px;background:#000;color:var(--lime);border:2px solid #6b6b6b;font:22px 'VT323',monospace;cursor:pointer;padding:0 6px}
 .sl-b:hover:not(:disabled){background:var(--lime);color:#000}
 .sl-b:disabled{opacity:.4;cursor:default}
 .sl-l{list-style:none;margin:0;padding:0;counter-reset:s}
 .sl-l li::before{counter-increment:s;content:counter(s);width:2ch;color:var(--mag);font:20px 'VT323',monospace;text-align:right}
-.sl-vacio{color:var(--dim)}
+.sl-vacio{color:var(--dim);margin:0}
 .sl-acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .sl-acc .btn{min-height:48px;font-size:20px}
-.sl-ley{color:var(--dim);font-size:14px;margin-top:14px}
-@media(min-width:1000px){.sl-ver{display:none}.sl-grid{grid-template-columns:1fr 1fr;align-items:start}}
+@media(min-width:1000px){.sl-grid{grid-template-columns:1fr 1fr;align-items:start}.sl-izq{order:-1}}
 html[data-lectura=tdah] .sl-bar{position:static}
 .bien{max-width:560px;margin-top:6vh}
 .bien-c{padding:22px 20px 24px;text-align:center}
@@ -170,7 +159,7 @@ html[data-lectura=tdah] .sl-bar{position:static}
 @media(max-width:420px){h1{font-family:var(--titulo-leg);font-weight:600;font-size:clamp(32px,10vw,40px)}}
 html[data-lectura=tdah] h1{font-family:var(--titulo-leg);font-weight:600}
 /* lectura fácil */
-html[data-lectura=tdah] body{font-size:18px;line-height:1.9;animation:none;background-image:none;background-color:#14102a}
+html[data-lectura=tdah] body{font-size:18px;line-height:1.9;animation:none;background-image:none;background-color:#161616}
 html[data-lectura=tdah] body::before{display:none}
 html[data-lectura=tdah] h1{animation:none;background:none;-webkit-text-fill-color:var(--cyan);color:var(--cyan)}
 html[data-lectura=tdah] .pane.in{animation:none}
@@ -271,25 +260,15 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
     <section class="pane" id="p-setlist" role="tabpanel" aria-labelledby="t-setlist" hidden>
       <p class="kick">Mi setlist ideal</p>
       <h1>Mi setlist ideal</h1>
-      <p>Arma el show que te gustaría ver. Elige canciones del catálogo y ordénalas. Un show dura hasta 1 h 45.</p>
-      <div class="sl-bar" id="sl-bar">
-        <div class="sl-t"><span id="sl-tot">0:00 de 1:45:00</span><span id="sl-n">0 canciones</span></div>
-        <div class="sl-pista" aria-hidden="true"><div class="sl-rel" id="sl-rel"></div></div>
-        <p class="sl-msj" id="sl-msj" aria-live="polite"></p>
-        <button type="button" class="btn sec sl-ver" id="sl-ver">Ver mi lista ↓</button>
-      </div>
-      <div class="sl-ctl">
-        <div><label for="sl-pausa">pausa entre canciones</label>
-        <select id="sl-pausa"><option value="0">sin pausa</option><option value="20">20 s</option><option value="40" selected>40 s</option><option value="60">60 s</option><option value="90">90 s</option></select></div>
-        <div style="flex:1;min-width:200px"><label for="sl-bus">buscar canción</label><input id="sl-bus" type="search" autocomplete="off" maxlength="40"></div>
-      </div>
+      <p>Elige las canciones que quieres escuchar en vivo.</p>
+      <div class="sl-bar"><span id="sl-tot">0:00 de 1:45:00</span><span id="sl-n" aria-live="polite">0 canciones</span></div>
       <div class="sl-grid">
-        <div><h2 class="sl-h" id="sl-hc">Catálogo</h2><div id="sl-cat"></div></div>
         <div><h2 class="sl-h" id="sl-hl">Mi lista</h2><ol class="sl-l" id="sl-lista" aria-labelledby="sl-hl"></ol>
-          <p class="sl-vacio" id="sl-vacio">Todavía no hay canciones. Agrega con el botón +.</p>
-          <div class="sl-acc"><button type="button" class="btn" id="sl-copiar">Copiar mi setlist</button><button type="button" class="btn sec" id="sl-borrar">Vaciar</button></div>
-          <p class="sl-ley">Tu lista se guarda en este navegador. El catálogo no incluye nexos ni interludios ni las canciones de Última versión del mundo, salvo Presente. El resto se suma cuando salga el disco.</p>
+          <p class="sl-vacio" id="sl-vacio">Aún no eliges ninguna.</p>
+          <div class="sl-acc"><button type="button" class="btn" id="sl-copiar">Copiar</button><button type="button" class="btn sec" id="sl-borrar">Vaciar</button></div>
+          <p class="dim" id="sl-msj" aria-live="polite"></p>
         </div>
+        <div class="sl-izq"><h2 class="sl-h">Canciones</h2><div id="sl-cat"></div></div>
       </div>
     </section>
 
@@ -316,7 +295,7 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
       <p class="kick">Fondos</p>
       <h1>Fondos de pantalla</h1>
       <p>Para computador. 16:9 sirve para la mayoría de las pantallas; 16:10 es para MacBook.</p>
-      <div class="fondos"><div class="fondo"><img src="a/fondos/verde-16x9.webp" alt="Fondo de pantalla verde: Proxy a todo color y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo verde</h2><div class="dl"><a href="a/fondos/verde-16x9.webp" download="jirafa-ardiendo-verde-16x9.webp">descargar 16:9</a><a href="a/fondos/verde-16x10.webp" download="jirafa-ardiendo-verde-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/oscuro-16x9.webp" alt="Fondo de pantalla oscuro: Proxy a todo color y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo oscuro</h2><div class="dl"><a href="a/fondos/oscuro-16x9.webp" download="jirafa-ardiendo-oscuro-16x9.webp">descargar 16:9</a><a href="a/fondos/oscuro-16x10.webp" download="jirafa-ardiendo-oscuro-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/claro-16x9.webp" alt="Fondo de pantalla claro: Proxy a todo color y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo claro</h2><div class="dl"><a href="a/fondos/claro-16x9.webp" download="jirafa-ardiendo-claro-16x9.webp">descargar 16:9</a><a href="a/fondos/claro-16x10.webp" download="jirafa-ardiendo-claro-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/color-16x9.webp" alt="Fondo de pantalla color: Proxy a todo color y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo color</h2><div class="dl"><a href="a/fondos/color-16x9.webp" download="jirafa-ardiendo-color-16x9.webp">descargar 16:9</a><a href="a/fondos/color-16x10.webp" download="jirafa-ardiendo-color-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/arte-16x9.webp" alt="Fondo de pantalla con el arte del disco" width="2560" height="1440" loading="lazy"><h2>Arte del disco</h2><div class="dl"><a href="a/fondos/arte-16x9.webp" download="jirafa-ardiendo-arte-16x9.webp">descargar 16:9</a><a href="a/fondos/arte-16x10.webp" download="jirafa-ardiendo-arte-16x10.webp">descargar 16:10</a></div></div></div>
+      <div class="fondos"><div class="fondo"><img src="a/fondos/verde-16x9.webp" alt="Fondo de pantalla gris: Proxy y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo gris</h2><div class="dl"><a href="a/fondos/verde-16x9.webp" download="jirafa-ardiendo-verde-16x9.webp">descargar 16:9</a><a href="a/fondos/verde-16x10.webp" download="jirafa-ardiendo-verde-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/oscuro-16x9.webp" alt="Fondo de pantalla oscuro: Proxy y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo oscuro</h2><div class="dl"><a href="a/fondos/oscuro-16x9.webp" download="jirafa-ardiendo-oscuro-16x9.webp">descargar 16:9</a><a href="a/fondos/oscuro-16x10.webp" download="jirafa-ardiendo-oscuro-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/claro-16x9.webp" alt="Fondo de pantalla claro: Proxy y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo claro</h2><div class="dl"><a href="a/fondos/claro-16x9.webp" download="jirafa-ardiendo-claro-16x9.webp">descargar 16:9</a><a href="a/fondos/claro-16x10.webp" download="jirafa-ardiendo-claro-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/arte-16x9.webp" alt="Fondo de pantalla con el arte del disco" width="2560" height="1440" loading="lazy"><h2>Arte del disco</h2><div class="dl"><a href="a/fondos/arte-16x9.webp" download="jirafa-ardiendo-arte-16x9.webp">descargar 16:9</a><a href="a/fondos/arte-16x10.webp" download="jirafa-ardiendo-arte-16x10.webp">descargar 16:10</a></div></div></div>
     </section>
 
     <section class="pane" id="p-votaciones" role="tabpanel" aria-labelledby="t-votaciones" hidden>
@@ -366,57 +345,46 @@ document.addEventListener('click',function(e){ var a=e.target.closest('[data-ir]
 window.addEventListener('hashchange',function(){ if(location.hash.length>1) ir(location.hash.slice(1)); });
 
 /* setlist */
-var CATALOGO=[{"id":"jirafa-ardiendo","a":"Jirafa Ardiendo","y":"1998","c":[{"id":"jirafa-ardiendo-1","t":"Motosierra","s":177},{"id":"jirafa-ardiendo-2","t":"Burbutex","s":59},{"id":"jirafa-ardiendo-3","t":"Girasol","s":310},{"id":"jirafa-ardiendo-4","t":"Muele","s":102},{"id":"jirafa-ardiendo-5","t":"Barro","s":209},{"id":"jirafa-ardiendo-6","t":"Ella Fue","s":266},{"id":"jirafa-ardiendo-7","t":"Siesta","s":255}]},{"id":"siesta","a":"Siesta","y":"2000","c":[{"id":"siesta-1","t":"Traci","s":222},{"id":"siesta-2","t":"Bala","s":298},{"id":"siesta-3","t":"Agujereando Mares","s":169},{"id":"siesta-4","t":"Am","s":279},{"id":"siesta-5","t":"Sopa","s":198},{"id":"siesta-6","t":"Día Oscuro","s":173},{"id":"siesta-7","t":"Bumera","s":162},{"id":"siesta-8","t":"Flamante","s":206},{"id":"siesta-9","t":"Sí","s":134},{"id":"siesta-10","t":"Mentelenta","s":218},{"id":"siesta-11","t":"Babossa","s":139},{"id":"siesta-12","t":"Huesos / Brillante","s":392},{"id":"siesta-13","t":"Taboni!","s":74},{"id":"siesta-14","t":"Tren","s":65},{"id":"siesta-15","t":"Terremota","s":124},{"id":"siesta-16","t":"Salta y Cae Aquí","s":87},{"id":"siesta-17","t":"Roble","s":101}]},{"id":"persona","a":"Persona","y":"2003","c":[{"id":"persona-1","t":"Mastodonte","s":318},{"id":"persona-2","t":"Volcán","s":237},{"id":"persona-3","t":"15.1.27.1.22.23.12.2012","s":259},{"id":"persona-4","t":"Música en Pedazos","s":371},{"id":"persona-5","t":"5,4","s":260},{"id":"persona-6","t":"Corre","s":168},{"id":"persona-7","t":"Sed","s":265},{"id":"persona-8","t":"Confío","s":219},{"id":"persona-9","t":"Oruga","s":288},{"id":"persona-10","t":"Siempre Así","s":153},{"id":"persona-11","t":"Vidrio","s":208},{"id":"persona-12","t":"Cada","s":153},{"id":"persona-13","t":"Masa","s":127},{"id":"persona-14","t":"Toros por los Ojos","s":277},{"id":"persona-15","t":"No Te Escucho","s":213},{"id":"persona-16","t":"Nuco Rey","s":201},{"id":"persona-17","t":"Tarde","s":328},{"id":"persona-18","t":"Hiperacusia","s":321}]},{"id":"pulmonia","a":"Pulmonía","y":"2008","c":[{"id":"pulmonia-1","t":"La Tierra Es Plana","s":174},{"id":"pulmonia-2","t":"Pulmonía","s":248},{"id":"pulmonia-3","t":"Fácil","s":207},{"id":"pulmonia-4","t":"Servino","s":228},{"id":"pulmonia-5","t":"El Título Es un Impulso Eléctrico","s":118},{"id":"pulmonia-6","t":"Lectura Veloz","s":135},{"id":"pulmonia-7","t":"Frágil","s":165},{"id":"pulmonia-8","t":"Espín","s":367},{"id":"pulmonia-9","t":"Cordero Ufo","s":180},{"id":"pulmonia-10","t":"Canción del Emprendedor","s":286},{"id":"pulmonia-11","t":"Imbateriable","s":218},{"id":"pulmonia-12","t":"Paliza","s":314},{"id":"pulmonia-13","t":"Ver","s":211},{"id":"pulmonia-14","t":"Desde el Estómago","s":98},{"id":"pulmonia-15","t":"Cambia Con el Viento","s":173},{"id":"pulmonia-16","t":"M","s":256},{"id":"pulmonia-17","t":"Solo para Desentendidos","s":215}]},{"id":"singles","a":"Singles","y":"","c":[{"id":"singles-1","t":"Deberes de una Madre","s":164},{"id":"singles-2","t":"Presente","s":185}]}], CAP=105*60, VERDE=95*60, SLK='socix-setlist', SL=null;
+var CATALOGO=[{"id":"jirafa-ardiendo","a":"Jirafa Ardiendo","y":"1998","c":[{"id":"jirafa-ardiendo-1","t":"Motosierra","s":177},{"id":"jirafa-ardiendo-2","t":"Burbutex","s":59},{"id":"jirafa-ardiendo-3","t":"Girasol","s":310},{"id":"jirafa-ardiendo-4","t":"Muele","s":102},{"id":"jirafa-ardiendo-5","t":"Barro","s":209},{"id":"jirafa-ardiendo-6","t":"Ella Fue","s":266},{"id":"jirafa-ardiendo-7","t":"Siesta","s":255}]},{"id":"siesta","a":"Siesta","y":"2000","c":[{"id":"siesta-1","t":"Traci","s":222},{"id":"siesta-2","t":"Bala","s":298},{"id":"siesta-3","t":"Agujereando Mares","s":169},{"id":"siesta-4","t":"Am","s":279},{"id":"siesta-5","t":"Sopa","s":198},{"id":"siesta-6","t":"Día Oscuro","s":173},{"id":"siesta-7","t":"Bumera","s":162},{"id":"siesta-8","t":"Flamante","s":206},{"id":"siesta-9","t":"Sí","s":134},{"id":"siesta-10","t":"Mentelenta","s":218},{"id":"siesta-11","t":"Babossa","s":139},{"id":"siesta-12","t":"Huesos / Brillante","s":392},{"id":"siesta-13","t":"Taboni!","s":74},{"id":"siesta-14","t":"Tren","s":65},{"id":"siesta-15","t":"Terremota","s":124},{"id":"siesta-16","t":"Salta y Cae Aquí","s":87},{"id":"siesta-17","t":"Roble","s":101}]},{"id":"persona","a":"Persona","y":"2003","c":[{"id":"persona-1","t":"Mastodonte","s":318},{"id":"persona-2","t":"Volcán","s":237},{"id":"persona-3","t":"15.1.27.1.22.23.12.2012","s":259},{"id":"persona-4","t":"Música en Pedazos","s":371},{"id":"persona-5","t":"5,4","s":260},{"id":"persona-6","t":"Corre","s":168},{"id":"persona-7","t":"Sed","s":265},{"id":"persona-8","t":"Confío","s":219},{"id":"persona-9","t":"Oruga","s":288},{"id":"persona-10","t":"Siempre Así","s":153},{"id":"persona-11","t":"Vidrio","s":208},{"id":"persona-12","t":"Cada","s":153},{"id":"persona-13","t":"Masa","s":127},{"id":"persona-14","t":"Toros por los Ojos","s":277},{"id":"persona-15","t":"No Te Escucho","s":213},{"id":"persona-16","t":"Nuco Rey","s":201},{"id":"persona-17","t":"Tarde","s":328},{"id":"persona-18","t":"Hiperacusia","s":321}]},{"id":"pulmonia","a":"Pulmonía","y":"2008","c":[{"id":"pulmonia-1","t":"La Tierra Es Plana","s":174},{"id":"pulmonia-2","t":"Pulmonía","s":248},{"id":"pulmonia-3","t":"Fácil","s":207},{"id":"pulmonia-4","t":"Servino","s":228},{"id":"pulmonia-5","t":"El Título Es un Impulso Eléctrico","s":118},{"id":"pulmonia-6","t":"Lectura Veloz","s":135},{"id":"pulmonia-7","t":"Frágil","s":165},{"id":"pulmonia-8","t":"Espín","s":367},{"id":"pulmonia-9","t":"Cordero Ufo","s":180},{"id":"pulmonia-10","t":"Canción del Emprendedor","s":286},{"id":"pulmonia-11","t":"Imbateriable","s":218},{"id":"pulmonia-12","t":"Paliza","s":314},{"id":"pulmonia-13","t":"Ver","s":211},{"id":"pulmonia-14","t":"Desde el Estómago","s":98},{"id":"pulmonia-15","t":"Cambia Con el Viento","s":173},{"id":"pulmonia-16","t":"M","s":256},{"id":"pulmonia-17","t":"Solo para Desentendidos","s":215}]},{"id":"singles","a":"Singles","y":"","c":[{"id":"singles-1","t":"Deberes de una Madre","s":164},{"id":"singles-2","t":"Presente","s":185}]}], CAP=105*60, SLK='socix-setlist', SL=null;
 function fm(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x; }
-function slIdx(){ var o={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ c.alb=a.a; o[c.id]=c; }); }); return o; }
-var SLI=slIdx();
-function setlist(){ if(SL) return; SL={lista:[],pausa:40};
-  try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }); if(typeof g.pausa==='number') SL.pausa=g.pausa; }catch(e){}
-  $('#sl-pausa').value=String(SL.pausa); if($('#sl-pausa').value!==String(SL.pausa)){ SL.pausa=40; $('#sl-pausa').value='40'; }
-  $('#sl-pausa').addEventListener('change',function(){ SL.pausa=+this.value; slGuarda(); slPinta(); });
-  $('#sl-bus').addEventListener('input',slCat);
-  $('#sl-ver').addEventListener('click',function(){ var h=$('#sl-hl'); h.tabIndex=-1; h.scrollIntoView({block:'start'}); h.focus(); });
+var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; }); });
+function setlist(){ if(SL) return; SL={lista:[]};
+  try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }); }catch(e){}
   $('#sl-copiar').addEventListener('click',slCopia);
   $('#sl-borrar').addEventListener('click',function(){ if(SL.lista.length&&confirm('¿Vaciar tu setlist?')){ SL.lista=[]; slGuarda(); slPinta(); } });
-  slCat(); slPinta(); }
+  slPinta(); }
 function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} }
-function slTotal(){ var t=0; SL.lista.forEach(function(i){ t+=SLI[i].s+SL.pausa; }); return t; }
-function slCat(){ var q=$('#sl-bus').value.trim().toLowerCase(), box=$('#sl-cat'), h='', hay=false;
-  var ab={}; $$('#sl-cat details').forEach(function(d){ ab[d.dataset.id]=d.open; });
-  CATALOGO.forEach(function(a){ var cs=a.c.filter(function(c){ return !q||c.t.toLowerCase().indexOf(q)>=0; }); if(!cs.length) return; hay=true;
-    var en=a.c.filter(function(c){ return SL.lista.indexOf(c.id)>=0; }).length, abierto=q?true:ab[a.id];
-    h+='<details class="sl-alb" data-id="'+a.id+'"'+(abierto?' open':'')+'><summary>'+a.a+(a.y?' · '+a.y:'')+'<span class="n">'+(en?en+' en tu lista · ':'')+a.c.length+'</span></summary><ul class="sl-c">';
-    cs.forEach(function(c){ var ya=SL.lista.indexOf(c.id)>=0;
-      h+='<li><span class="sl-nom">'+c.t+'</span><span class="sl-d">'+fm(c.s)+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':'Agregar ')+c.t+'"'+(ya?' disabled':'')+'>'+(ya?'\u2713':'+')+'</button></li>'; });
+function slTotal(){ var t=0; SL.lista.forEach(function(i){ t+=SLI[i].s; }); return t; }
+function slCat(){ var ab={}, h='', tot=slTotal(); $$('#sl-cat details').forEach(function(d){ ab[d.dataset.id]=d.open; });
+  CATALOGO.forEach(function(a){ var en=a.c.filter(function(c){ return SL.lista.indexOf(c.id)>=0; }).length;
+    h+='<details class="sl-alb" data-id="'+a.id+'"'+(ab[a.id]?' open':'')+'><summary>'+a.a+(a.y?' · '+a.y:'')+'<span class="n">'+(en?en+' / ':'')+a.c.length+'</span></summary><ul class="sl-c">';
+    a.c.forEach(function(c){ var ya=SL.lista.indexOf(c.id)>=0, no=!ya&&tot+c.s>CAP;
+      h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':no?'No cabe en 1 h 45: ':'Agregar ')+c.t+'"'+(ya||no?' disabled':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
     h+='</ul></details>'; });
-  box.innerHTML=hay?h:'<p class="sl-vacio">No hay canciones con ese nombre.</p>'; }
-function slPinta(){ var tot=slTotal(), n=SL.lista.length, bar=$('#sl-bar');
+  $('#sl-cat').innerHTML=h; }
+function slPinta(){ var tot=slTotal(), n=SL.lista.length;
   $('#sl-tot').textContent=fm(tot)+' de '+fm(CAP); $('#sl-n').textContent=n+(n===1?' canción':' canciones');
-  $('#sl-rel').style.width=Math.min(100,tot/CAP*100)+'%'; bar.classList.toggle('ok',tot>=VERDE);
-  $('#sl-msj').textContent=!n?'':tot>=VERDE?('Show completo. Quedan '+fm(CAP-tot)+'.'):('Te quedan '+fm(CAP-tot)+'.');
-  var l=$('#sl-lista'), h='';
-  SL.lista.forEach(function(id,i){ var c=SLI[id];
-    h+='<li><span class="sl-nom">'+c.t+'</span><span class="sl-d">'+fm(c.s)+'</span>'
+  var h=''; SL.lista.forEach(function(id,i){ var c=SLI[id];
+    h+='<li><span class="sl-nom">'+c.t+'</span>'
      +'<button type="button" class="sl-b" data-mv="-1" data-i="'+i+'" aria-label="Subir '+c.t+'"'+(i===0?' disabled':'')+'>\u2191</button>'
      +'<button type="button" class="sl-b" data-mv="1" data-i="'+i+'" aria-label="Bajar '+c.t+'"'+(i===n-1?' disabled':'')+'>\u2193</button>'
      +'<button type="button" class="sl-b" data-del="'+i+'" aria-label="Quitar '+c.t+'">\u2715</button></li>'; });
-  l.innerHTML=h; $('#sl-vacio').hidden=n>0; slCat(); slNoCabe(); }
-function slNoCabe(){ var tot=slTotal(); $$('#sl-cat [data-add]').forEach(function(b){ if(b.disabled) return; var c=SLI[b.dataset.add];
-  if(tot+c.s+SL.pausa>CAP){ b.disabled=true; b.setAttribute('aria-label','No cabe en 1 h 45: '+c.t); b.textContent='\u2013'; } }); }
-function slCopia(){ if(!SL.lista.length) return; var tx='Mi setlist ideal de Jirafa Ardiendo\n'+SL.lista.map(function(i,k){ return (k+1)+'. '+SLI[i].t; }).join('\n')+'\nDuración aprox.: '+fm(slTotal());
+  $('#sl-lista').innerHTML=h; $('#sl-vacio').hidden=n>0; slCat(); }
+function slCopia(){ if(!SL.lista.length) return; var tx='Mi setlist ideal de Jirafa Ardiendo\n'+SL.lista.map(function(i,k){ return (k+1)+'. '+SLI[i].t; }).join('\n');
   var ok=function(){ $('#sl-msj').textContent='Copiado.'; };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok,function(){ $('#sl-msj').textContent='No se pudo copiar.'; }); else { var t=document.createElement('textarea'); t.value=tx; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){} t.remove(); } }
 document.addEventListener('click',function(e){ if(!SL) return; var b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.add&&!b.disabled){ var c=SLI[b.dataset.add]; if(slTotal()+c.s+SL.pausa>CAP) return; SL.lista.push(c.id); slGuarda(); slPinta(); }
+  if(b.dataset.add&&!b.disabled){ var c=SLI[b.dataset.add]; if(slTotal()+c.s>CAP) return; SL.lista.push(c.id); slGuarda(); slPinta(); }
   else if(b.dataset.mv){ var i=+b.dataset.i, j=i+ +b.dataset.mv; if(j<0||j>=SL.lista.length) return; var x=SL.lista[i]; SL.lista[i]=SL.lista[j]; SL.lista[j]=x; slGuarda(); slPinta(); var nb=$$('#sl-lista [data-mv="'+b.dataset.mv+'"]')[j]; if(nb&&!nb.disabled) nb.focus(); else { nb=$$('#sl-lista [data-i="'+j+'"]:not(:disabled)')[0]; if(nb) nb.focus(); } }
   else if(b.dataset.del!==undefined){ SL.lista.splice(+b.dataset.del,1); slGuarda(); slPinta(); } });
 
 /* carnet: avatares pixelados 16x16 + Proxy recortado de su imagen */
 var CN=null, cnSel=0, PX=new Image(); PX.src='a/proxy.webp'; PX.onload=function(){ if(CN){ refrescaAv(); cnPinta(); } };
+function gris(h){ var n=parseInt(h.slice(1),16), g=Math.round(((n>>16)&255)*.3+((n>>8)&255)*.59+(n&255)*.11); return 'rgb('+g+','+g+','+g+')'; }
 function cnDibujaAv(cx,a,x,y,P){
   if(a.proxy){ if(!PX.complete||!PX.naturalWidth) return; var t=document.createElement('canvas'); t.width=t.height=20; var tx=t.getContext('2d');
-    tx.drawImage(PX,170,0,300,300,0,0,20,20); cx.imageSmoothingEnabled=false; cx.drawImage(t,x,y,16*P,16*P); return; }
-  for(var j=0;j<16;j++) for(var i=0;i<16;i++){ var c=a.g[j][i]; if(c!=='.'&&a.p[c]){ cx.fillStyle=a.p[c]; cx.fillRect(x+i*P,y+j*P,P,P); } }
+    tx.drawImage(PX,170,0,300,300,0,0,20,20); try{ var im=tx.getImageData(0,0,20,20), d=im.data; for(var q=0;q<d.length;q+=4){ var g=Math.round(d[q]*.3+d[q+1]*.59+d[q+2]*.11); d[q]=d[q+1]=d[q+2]=g; } tx.putImageData(im,0,0); }catch(e){} cx.imageSmoothingEnabled=false; cx.drawImage(t,x,y,16*P,16*P); return; }
+  for(var j=0;j<16;j++) for(var i=0;i<16;i++){ var c=a.g[j][i]; if(c!=='.'&&a.p[c]){ cx.fillStyle=gris(a.p[c]); cx.fillRect(x+i*P,y+j*P,P,P); } }
 }
 function refrescaAv(){ $$('.cn-av button').forEach(function(b){ var c=b.firstChild, cx=c.getContext('2d'); cx.clearRect(0,0,64,64); cnDibujaAv(cx,CN[+b.dataset.i],0,0,4); }); }
 function cnNum(n){ var h=0; for(var i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))>>>0; return h; }
