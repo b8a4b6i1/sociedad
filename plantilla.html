@@ -51,11 +51,13 @@ main{position:relative;z-index:1;padding:20px 8px 40px}
 .win-bars{flex:1;height:12px;background:repeating-linear-gradient(to bottom,var(--lime) 0 2px,transparent 2px 4px)}
 .win-name{font:18px 'VT323',monospace;color:var(--lime);white-space:nowrap}
 .win-body{display:block}
-.pasos{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;border-bottom:3px solid var(--lime);scrollbar-width:none}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:34px;z-index:55;background:#fff;border-bottom:3px solid var(--lime);transition:transform .2s}
+.pasos.oculta{transform:translateY(calc(-100% - 34px))}
+@media(prefers-reduced-motion:reduce){.pasos{transition:none}}
 .pasos::-webkit-scrollbar{display:none}
-.pasos button{background:none;border:0;border-right:2px solid #bbb;color:#555;font:19px 'VT323',monospace;letter-spacing:1px;padding:0 14px;min-height:48px;white-space:nowrap;cursor:pointer}
+.pasos button{background:none;border:0;border-right:2px solid #bbb;color:#555;font:19px 'VT323',monospace;letter-spacing:1px;padding:0 6px;min-height:36px;white-space:nowrap;cursor:pointer;border-bottom:2px solid #bbb;text-align:center}
 .pasos button[aria-selected=true]{color:var(--lime);background:#ebebeb}
-.pasos button[aria-selected=true]::before{content:'\25B6\00a0';font-size:13px}
+.pasos button[aria-selected=true]::before{content:'\25B6\00a0';font-size:12px}
 .pasos button:hover{color:var(--lime)}
 .pane{padding:20px 16px 18px;min-width:0}
 .pane[hidden]{display:none}
@@ -151,9 +153,9 @@ html[data-lectura=tdah] .sl-bar{position:static}
 .prox{border:2px dashed var(--mag);padding:16px;margin-top:6px}
 @media(min-width:720px){
  main{padding:44px 16px 60px}
- .win-body{display:flex;min-height:560px}
- .pasos{flex:0 0 210px;flex-direction:column;overflow:visible;border-bottom:0;border-right:3px solid var(--lime);padding:22px 0}
- .pasos button{border-right:0;text-align:left;min-height:48px;padding:0 16px;width:100%}
+ .win-body{min-height:560px}
+ .pasos{display:flex;justify-content:center}
+ .pasos button{flex:0 1 auto;padding:0 22px;min-height:40px}
  .pane{flex:1;padding:26px 28px 22px}
  .carnet{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
  .fondos{grid-template-columns:1fr 1fr}
@@ -183,6 +185,14 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
   </div>
   <button type="button" class="mb-tit" id="mb-home" aria-label="Ir a la página principal de la Sociedad">Sociedad de Aprecio a Jirafa Ardiendo</button>
 </div>
+<div class="pasos" role="tablist" aria-label="Secciones de la Sociedad" id="pasos">
+      <button role="tab" id="t-que-es" aria-controls="p-que-es" aria-selected="true" data-p="que-es">¿Qué es?</button>
+      <button role="tab" id="t-carnet" aria-controls="p-carnet" aria-selected="false" data-p="carnet" tabindex="-1">Carnet</button>
+      <button role="tab" id="t-setlist" aria-controls="p-setlist" aria-selected="false" data-p="setlist" tabindex="-1">Mi setlist</button>
+      <button role="tab" id="t-libro" aria-controls="p-libro" aria-selected="false" data-p="libro" tabindex="-1">Libro de visitas</button>
+      <button role="tab" id="t-fondos" aria-controls="p-fondos" aria-selected="false" data-p="fondos" tabindex="-1">Fondos</button>
+      <button role="tab" id="t-votaciones" aria-controls="p-votaciones" aria-selected="false" data-p="votaciones" tabindex="-1">Votaciones</button>
+    </div>
 
 <main>
 <div class="win bien" id="bien" role="dialog" aria-labelledby="bien-t">
@@ -196,14 +206,6 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
 <div class="win" id="app" hidden>
   <div class="win-title"><span class="win-close"></span><span class="win-bars"></span><span class="win-name">sociedad_de_aprecio.pkg</span><span class="win-bars"></span></div>
   <div class="win-body">
-    <div class="pasos" role="tablist" aria-label="Secciones de la Sociedad" id="pasos">
-      <button role="tab" id="t-que-es" aria-controls="p-que-es" aria-selected="true" data-p="que-es">¿Qué es?</button>
-      <button role="tab" id="t-carnet" aria-controls="p-carnet" aria-selected="false" data-p="carnet" tabindex="-1">Carnet</button>
-      <button role="tab" id="t-setlist" aria-controls="p-setlist" aria-selected="false" data-p="setlist" tabindex="-1">Mi setlist</button>
-      <button role="tab" id="t-libro" aria-controls="p-libro" aria-selected="false" data-p="libro" tabindex="-1">Libro de visitas</button>
-      <button role="tab" id="t-fondos" aria-controls="p-fondos" aria-selected="false" data-p="fondos" tabindex="-1">Fondos</button>
-      <button role="tab" id="t-votaciones" aria-controls="p-votaciones" aria-selected="false" data-p="votaciones" tabindex="-1">Votaciones</button>
-    </div>
 
     <div style="flex:1;min-width:0">
 
@@ -329,7 +331,8 @@ function lectura(on){ TDAH=on; if(on) document.documentElement.setAttribute('dat
   var b=$('#mb-lec'); b.setAttribute('aria-pressed',on); b.textContent=on?'Lectura fácil: desactivar':'Lectura fácil: activar'; try{ localStorage.setItem('socix-lectura',on?'tdah':'normal'); }catch(e){} }
 $('#mb-lec').addEventListener('click',function(){ lectura(!TDAH); menu(false); });
 lectura(TDAH);
-function aInicio(){ menu(false); $('#app').hidden=true; $('#bien').hidden=false; history.replaceState(null,'',location.pathname); window.scrollTo(0,0); }
+function marcaInicio(){ ORDEN.forEach(function(k,i){ var t=$('#t-'+k); t.setAttribute('aria-selected','false'); t.tabIndex=i?-1:0; }); }
+function aInicio(){ marcaInicio(); menu(false); $('#app').hidden=true; $('#bien').hidden=false; history.replaceState(null,'',location.pathname); window.scrollTo(0,0); }
 $('#mb-bien').addEventListener('click',aInicio);
 $('#mb-home').addEventListener('click',aInicio);
 /* pasos */
@@ -338,7 +341,7 @@ function ir(p,foco){ if(ORDEN.indexOf(p)<0) p='que-es'; $('#bien').hidden=true; 
   ORDEN.forEach(function(k){ var t=$('#t-'+k), s=$('#p-'+k), on=k===p; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; s.hidden=!on; if(on){ s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); } });
   if(location.hash!=='#'+p) history.replaceState(null,'','#'+p);
   if(p==='carnet') carnet(); if(p==='libro') libro(); if(p==='setlist') setlist();
-  var t=$('#t-'+p); if(t.scrollIntoView) t.scrollIntoView({block:'nearest',inline:'center'});
+  var t=$('#t-'+p); mostrarNav();
   window.scrollTo(0,0); if(foco) t.focus(); }
 $$('#pasos button').forEach(function(b){ b.addEventListener('click',function(){ ir(b.dataset.p); });
   b.addEventListener('keydown',function(e){ var i=ORDEN.indexOf(b.dataset.p), d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0; if(d){ e.preventDefault(); ir(ORDEN[(i+d+ORDEN.length)%ORDEN.length],true); } }); });
@@ -470,6 +473,11 @@ function libro(){ lvCarga(); if(lvListo) return; lvListo=true;
       .then(function(){ b.disabled=false; });
   });
 }
+var navEl=$('#pasos'), ultY=0;
+function mostrarNav(){ navEl.classList.remove('oculta'); }
+window.addEventListener('scroll',function(){ var y=window.scrollY; if(y<80||y<ultY-4) mostrarNav(); else if(y>ultY+4) navEl.classList.add('oculta'); ultY=y; },{passive:true});
+navEl.addEventListener('focusin',mostrarNav);
+marcaInicio();
 if(ORDEN.indexOf(location.hash.slice(1))>=0) ir(location.hash.slice(1));
 })();
 </script>
