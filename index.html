@@ -118,7 +118,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .cn-av button{width:52px;height:52px;padding:2px;background:var(--osc);border:2px solid #777;cursor:pointer}
 .cn-av button[aria-checked=true]{border-color:var(--mag);box-shadow:0 0 0 2px var(--lime)}
 .cn-av canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
-#cn-lienzo{display:block;width:min(100%,270px);height:auto;aspect-ratio:9/16;border:3px solid var(--lime);box-shadow:5px 5px 0 rgba(0,0,0,.35);margin:0 auto}
+#cn-lienzo{filter:grayscale(1);display:block;width:min(100%,270px);height:auto;aspect-ratio:9/16;border:3px solid var(--lime);box-shadow:5px 5px 0 rgba(0,0,0,.35);margin:0 auto}
 .vista{display:flex;flex-direction:column;align-items:center;gap:12px}
 #cn-estado,#lv-estado{min-height:1.6em;color:var(--cyan);font:19px 'VT323',monospace;letter-spacing:1px}
 #cn-bajar,#lv-enviar{width:100%;margin-top:16px}
@@ -369,12 +369,13 @@ document.addEventListener('click',function(e){ if(!SL) return; var b=e.target.cl
   else if(b.dataset.del!==undefined){ SL.lista.splice(+b.dataset.del,1); slGuarda(); slPinta(); } });
 
 /* carnet: avatares pixelados 16x16 + Proxy recortado de su imagen */
-var CN=null, cnSel=0, PX=new Image(); PX.src='a/proxy.webp'; PX.onload=function(){ if(CN){ refrescaAv(); cnPinta(); } };
+var CN=null, cnSel=0, PX=new Image(), PXC=new Image(), CNC={'--bg':'#000','--px':'#9dff1f','--osc':'#1a1030','--cm':'#ff2bd6','--tx':'#f2f2f2'}; PX.src='a/proxy.webp'; PXC.src='a/proxy-color.webp'; PX.onload=PXC.onload=function(){ if(CN){ refrescaAv(); cnPinta(); } };
 function gris(h){ var n=parseInt(h.slice(1),16), g=Math.round(((n>>16)&255)*.3+((n>>8)&255)*.59+(n&255)*.11); return 'rgb('+g+','+g+','+g+')'; }
-function cnDibujaAv(cx,a,x,y,P){
-  if(a.proxy){ if(!PX.complete||!PX.naturalWidth) return; var t=document.createElement('canvas'); t.width=t.height=20; var tx=t.getContext('2d');
-    tx.drawImage(PX,170,0,300,300,0,0,20,20); try{ var im=tx.getImageData(0,0,20,20), d=im.data; for(var q=0;q<d.length;q+=4){ var g=Math.round(d[q]*.3+d[q+1]*.59+d[q+2]*.11); d[q]=d[q+1]=d[q+2]=g; } tx.putImageData(im,0,0); }catch(e){} cx.imageSmoothingEnabled=false; cx.drawImage(t,x,y,16*P,16*P); return; }
-  for(var j=0;j<16;j++) for(var i=0;i<16;i++){ var c=a.g[j][i]; if(c!=='.'&&a.p[c]){ cx.fillStyle=gris(a.p[c]); cx.fillRect(x+i*P,y+j*P,P,P); } }
+function cnDibujaAv(cx,a,x,y,P,col){
+  var PXu=col?PXC:PX;
+  if(a.proxy){ if(!PXu.complete||!PXu.naturalWidth) return; var t=document.createElement('canvas'); t.width=t.height=20; var tx=t.getContext('2d');
+    tx.drawImage(PXu,170,0,300,300,0,0,20,20); if(!col) try{ var im=tx.getImageData(0,0,20,20), d=im.data; for(var q=0;q<d.length;q+=4){ var g=Math.round(d[q]*.3+d[q+1]*.59+d[q+2]*.11); d[q]=d[q+1]=d[q+2]=g; } tx.putImageData(im,0,0); }catch(e){} cx.imageSmoothingEnabled=false; cx.drawImage(t,x,y,16*P,16*P); return; }
+  for(var j=0;j<16;j++) for(var i=0;i<16;i++){ var c=a.g[j][i]; if(c!=='.'&&a.p[c]){ cx.fillStyle=col?a.p[c]:gris(a.p[c]); cx.fillRect(x+i*P,y+j*P,P,P); } }
 }
 function refrescaAv(){ $$('.cn-av button').forEach(function(b){ var c=b.firstChild, cx=c.getContext('2d'); cx.clearRect(0,0,64,64); cnDibujaAv(cx,CN[+b.dataset.i],0,0,4); }); }
 function cnNum(n){ var h=0; for(var i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))>>>0; return h; }
@@ -393,13 +394,13 @@ function rpc(fn,datos){ var h={'apikey':SUPA.key,'Content-Type':'application/jso
 function cnPedir(){ return rpc('pedir_numero',{p_correo:$('#cn-correo').value.trim(),p_nombre:$('#cn-nombre').value.trim(),p_ciudad:$('#cn-ciudad').value.trim()||null,p_cancion:$('#cn-cancion').value.trim()||null,p_desde:$('#cn-desde').value?+$('#cn-desde').value:null}); }
 function cnBajar(){ var a=document.createElement('a'); a.download='credencial-sociedad-jirafa-ardiendo.png'; a.href=$('#cn-lienzo').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
 function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
-  var cv=$('#cn-lienzo'), cx=cv.getContext('2d'), v=function(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var cv=$('#cn-lienzo'), cx=cv.getContext('2d'), v=function(n){ return CNC[n]; };
   var W=1080, H=1920, nom=($('#cn-nombre').value||'').trim(), a=CN[cnSel], h=cnNum((nom||'anónimo')+a.n.replace(/\+/g,'x')), cen=function(t,y){ cx.fillText(t,(W-cx.measureText(t).width)/2,y); };
   cx.fillStyle=v('--bg'); cx.fillRect(0,0,W,H);
   cx.strokeStyle=v('--px'); cx.lineWidth=6; cx.setLineDash([18,14]); cx.strokeRect(40,40,W-80,H-80); cx.setLineDash([]);
   cx.textBaseline='top'; cx.fillStyle=v('--px'); cx.font='700 46px JB'; cen('SOCIEDAD DE APRECIO',170); cen('A JIRAFA ARDIENDO',228);
   cx.fillStyle=v('--osc'); cx.fillRect(220,330,640,640);
-  cnDibujaAv(cx,a,236,346,38);
+  cnDibujaAv(cx,a,236,346,38,true);
   cx.fillStyle=v('--px'); var fs=130, t=nom||'tu nombre', fam=t.length>16?'600 FSpx "Grenze Gotisch"':'FSpx "Jacquard 12"', ft=function(){ return fam.replace('FS',fs); }; cx.font=ft(); while(cx.measureText(t).width>900&&fs>60){ fs-=6; cx.font=ft(); }
   cen(t,1030);
   cx.fillStyle=v('--cm'); cx.font='700 50px JB'; cen('soci+ n.º '+cnCodigo(),1200);
