@@ -55,8 +55,6 @@ main{position:relative;z-index:1;padding:20px 8px 40px}
 .win-bars{flex:1;height:12px;background:repeating-linear-gradient(to bottom,var(--lime) 0 2px,transparent 2px 4px)}
 .win-name{font:18px 'VT323',monospace;color:var(--lime);white-space:nowrap}
 .win-body{display:block}
-.pie{text-align:center;padding:4px 8px 36px;position:relative;z-index:1}
-.pie .btn{width:auto;min-width:0;padding:0 18px;font-size:17px}
 #t-libro{grid-column:span 2}
 .pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:34px;z-index:55;background:#fff;border-bottom:3px solid var(--lime);transition:transform .2s}
 .pasos.oculta{transform:translateY(calc(-100% - 34px))}
@@ -151,7 +149,6 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .sl-acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .sl-acc .btn{min-height:48px;font-size:20px}
 @media(min-width:1000px){.sl-grid{grid-template-columns:1fr 1fr;align-items:start}.sl-izq{order:-1}}
-html[data-lectura=tdah] .sl-bar{position:static}
 .bien{max-width:560px;margin-top:6vh}
 .bien-c{padding:22px 20px 24px;text-align:center}
 .bien-px{display:block;height:150px;width:auto;margin:0 auto 10px}
@@ -168,16 +165,8 @@ html[data-lectura=tdah] .sl-bar{position:static}
  .carnet{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
  .fondos{grid-template-columns:1fr 1fr}
 }
-/* Jacquard 12 es la tipografía de los títulos. Donde pierde legibilidad (pantallas muy angostas, lectura fácil) se usa Grenze Gotisch */
+/* Jacquard 12 es la tipografía de los títulos. Donde pierde legibilidad (pantallas muy angostas) se usa Grenze Gotisch */
 @media(max-width:420px){h1{font-family:var(--titulo-leg);font-weight:600;font-size:clamp(32px,10vw,40px)}}
-html[data-lectura=tdah] h1{font-family:var(--titulo-leg);font-weight:600}
-/* lectura fácil */
-html[data-lectura=tdah] body{font-size:18px;line-height:1.9;animation:none;background-image:none;background-color:#ebebeb}
-html[data-lectura=tdah] body::before{display:none}
-html[data-lectura=tdah] h1{animation:none;background:none;-webkit-text-fill-color:var(--cyan);color:var(--cyan)}
-html[data-lectura=tdah] .pane.in{animation:none}
-html[data-lectura=tdah] p{max-width:60ch}
-html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:16px}
 @media(prefers-reduced-motion:reduce){body,h1,.pane.in{animation:none!important}}
 </style>
 </head>
@@ -313,7 +302,6 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
   </div>
 </div>
 </main>
-<footer class="pie"><button type="button" class="btn" id="mb-lec" aria-pressed="false">Lectura fácil: activar</button></footer>
 
 <script type="application/json" id="cn-datos">@@DATOS@@</script>
 <script>
@@ -322,11 +310,7 @@ var $=function(q){return document.querySelector(q)}, $$=function(q){return [].sl
 /* menú */
 function menu(){}
 /* lectura fácil */
-var TDAH=false; try{ TDAH=localStorage.getItem('socix-lectura')==='tdah'; }catch(e){}
-function lectura(on){ TDAH=on; if(on) document.documentElement.setAttribute('data-lectura','tdah'); else document.documentElement.removeAttribute('data-lectura');
-  var b=$('#mb-lec'); b.setAttribute('aria-pressed',on); b.textContent=on?'Lectura fácil: desactivar':'Lectura fácil: activar'; try{ localStorage.setItem('socix-lectura',on?'tdah':'normal'); }catch(e){} }
-$('#mb-lec').addEventListener('click',function(){ lectura(!TDAH); menu(false); });
-lectura(TDAH);
+try{ localStorage.removeItem('socix-lectura'); }catch(e){}
 function marcaInicio(){ ORDEN.forEach(function(k){ var t=$('#t-'+k); t.setAttribute('aria-selected','false'); t.tabIndex=-1; }); var i=$('#t-inicio'); i.setAttribute('aria-selected','true'); i.tabIndex=0; }
 function aInicio(){ marcaInicio(); menu(false); $('#app').hidden=true; $('#bien').hidden=false; history.replaceState(null,'',location.pathname); window.scrollTo(0,0); }
 $('#mb-btn').addEventListener('click',aInicio);
