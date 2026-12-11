@@ -166,6 +166,19 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .sl-vacio{color:var(--dim);margin:0}
 .sl-acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .sl-acc .btn{min-height:48px;font-size:20px}
+.sl-fin[hidden],.sl-env[hidden],.sl-barra[hidden],.sl-p2[hidden],#sl-col-l[hidden]{display:none!important}
+@media(max-width:999px){#p-setlist[data-paso="1"] #sl-col-l{display:none}#p-setlist[data-paso="2"] .sl-izq{display:none}#p-setlist[data-paso="1"]{padding-bottom:80px}}
+@media(min-width:1000px){.sl-barra,.sl-p2{display:none!important}}
+.btn.pri{background:var(--lime);color:#fff}
+.sl-fin{margin-top:18px;border-top:2px dashed var(--lime);padding-top:16px;display:grid;gap:12px}
+.sl-fin .btn{min-height:52px;font-size:21px;width:100%;box-sizing:border-box}
+.sl-fin .sl-env{margin:0;border:0;padding:0}
+.sl-t{margin:6px 0 0;font:19px 'VT323',monospace;color:var(--dim)}
+.sl-fin .sl-acc{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sl-fin .sl-acc .btn{min-height:48px;font-size:19px}
+.lnk{background:none;border:0;color:var(--cyan);text-decoration:underline;font:19px 'VT323',monospace;min-height:44px;cursor:pointer;justify-self:start;padding:0}
+.sl-barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:2px solid var(--lime);padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:20px 'VT323',monospace;color:var(--lime)}
+.sl-barra .btn{min-height:48px;font-size:20px}
 .sl-env{margin-top:22px;border-top:2px dashed var(--lime);padding-top:16px;display:grid;gap:10px}
 .sl-env label{font:24px 'VT323',monospace;color:var(--lime)}
 .sl-env input{font:20px 'VT323',monospace;min-height:48px;padding:8px 12px;border:2px solid var(--lime);border-radius:8px;background:#fff;color:#000;width:100%;box-sizing:border-box}
@@ -275,18 +288,25 @@ input::placeholder{color:#b3b3b3;opacity:1}
       <h1>Mi setlist ideal</h1>
       <p>Elige las canciones que quieres escuchar en vivo.</p>
       <div class="sl-bar"><span id="sl-n" aria-live="polite">0 de 30 canciones</span><span class="sl-prog" aria-hidden="true"><i id="sl-fill"></i></span></div>
+      <p class="sl-vacio" id="sl-vacio">Tu lista está vacía. Abre un disco y toca + para agregar canciones.</p>
+      <div id="sl-paso2" class="sl-p2" hidden><button type="button" class="lnk" id="sl-volver">&larr; Seguir eligiendo</button></div>
       <div class="sl-grid">
-        <div><h2 class="sl-h" id="sl-hl">Mi lista</h2><ol class="sl-l" id="sl-lista" aria-labelledby="sl-hl"></ol>
-          <p class="sl-vacio" id="sl-vacio">Aún no eliges ninguna.</p>
-          <div class="sl-acc"><button type="button" class="btn" id="sl-compartir">Compartir</button><button type="button" class="btn" id="sl-img">Descargar como imagen</button><button type="button" class="btn sec" id="sl-copiar">Copiar</button><button type="button" class="btn sec" id="sl-borrar">Vaciar</button></div>
-          <form class="sl-env" id="sl-env" novalidate><label for="sl-correo">Enviar a Jirafa Ardiendo</label>
-            <p class="dim" id="sl-env-a">Solo soci+s con credencial. Escribe el correo con el que sacaste la tuya. Si envías otra lista, reemplaza la anterior.</p>
-            <input id="sl-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-env-a" placeholder="tu@correo.cl">
-            <button type="submit" class="btn" id="sl-enviar">Enviar mi lista</button></form>
+        <div id="sl-col-l"><h2 class="sl-h" id="sl-hl">Mi lista</h2><ol class="sl-l" id="sl-lista" aria-labelledby="sl-hl"></ol>
+          <div class="sl-fin" id="sl-fin" hidden>
+            <button type="button" class="btn pri" id="sl-abrir">Enviar a Jirafa Ardiendo</button>
+            <form class="sl-env" id="sl-env" novalidate hidden><label for="sl-correo">Correo de tu credencial</label>
+              <p class="dim" id="sl-env-a">Solo soci+s con credencial. Si envías otra lista, reemplaza la anterior.</p>
+              <input id="sl-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-env-a" placeholder="tu@correo.cl">
+              <button type="submit" class="btn pri" id="sl-enviar">Enviar mi lista</button></form>
+            <p class="sl-t">También puedes</p>
+            <div class="sl-acc"><button type="button" class="btn sec" id="sl-compartir">Compartir</button><button type="button" class="btn sec" id="sl-img">Descargar imagen</button><button type="button" class="btn sec" id="sl-copiar">Copiar</button></div>
+            <button type="button" class="lnk" id="sl-borrar">Vaciar lista</button>
+          </div>
           <p class="dim" id="sl-msj" aria-live="polite"></p>
         </div>
         <div class="sl-izq"><h2 class="sl-h">Canciones</h2><div id="sl-cat"></div></div>
       </div>
+      <div class="sl-barra" id="sl-barra" hidden><span id="sl-barra-n"></span><button type="button" class="btn pri" id="sl-ver">Ver mi lista &rarr;</button></div>
     </section>
 
     <section class="pane" id="p-libro" role="tabpanel" aria-labelledby="t-libro" hidden>
@@ -360,7 +380,7 @@ function fm(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; retur
 var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; }); });
 function setlist(){ if(SL) return; SL={lista:[]};
   try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }).slice(0,MAXC); }catch(e){}
-  $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-env').addEventListener('submit',slEnviar);
+  $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-env').addEventListener('submit',slEnviar); $('#sl-abrir').addEventListener('click',function(){ var f=$('#sl-env'); f.hidden=!f.hidden; if(!f.hidden) $('#sl-correo').focus(); }); if(typeof slPasos==='function') slPasos();
   $('#sl-borrar').addEventListener('click',function(){ if(SL.lista.length&&confirm('¿Vaciar tu setlist?')){ SL.lista=[]; slGuarda(); slPinta(); } });
   slPinta(); }
 function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} }
@@ -371,6 +391,9 @@ function slCat(){ var ab={}, h='', lleno=SL.lista.length>=MAXC; $$('#sl-cat deta
       h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':no?'Tu lista ya tiene 30 canciones: ':'Agregar ')+c.t+'"'+(ya||no?' disabled':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
     h+='</ul></details>'; });
   $('#sl-cat').innerHTML=h; }
+var paso=1;
+function slPasos(){ $('#sl-ver').addEventListener('click',function(){ paso=2; slEstado(); window.scrollTo(0,0); }); $('#sl-volver').addEventListener('click',function(){ paso=1; slEstado(); }); }
+function slEstado(){ var n=SL.lista.length; if(n===0) paso=1; var p=$('#p-setlist'); p.dataset.paso=paso; $('#sl-paso2').hidden=paso!==2; $('#sl-vacio').hidden=n>0||paso===2; $('#sl-barra').hidden=!(paso===1&&n>0); $('#sl-barra-n').textContent=n+' de '+MAXC; }
 function slPinta(){ var n=SL.lista.length;
   $('#sl-n').textContent=n+' de '+MAXC+' canciones'; $('#sl-fill').style.width=(n/MAXC*100)+'%';
   var h=''; SL.lista.forEach(function(id,i){ var c=SLI[id];
@@ -378,7 +401,7 @@ function slPinta(){ var n=SL.lista.length;
      +'<button type="button" class="sl-b" data-mv="-1" data-i="'+i+'" aria-label="Subir '+c.t+'"'+(i===0?' disabled':'')+'>\u2191</button>'
      +'<button type="button" class="sl-b" data-mv="1" data-i="'+i+'" aria-label="Bajar '+c.t+'"'+(i===n-1?' disabled':'')+'>\u2193</button>'
      +'<button type="button" class="sl-b" data-del="'+i+'" aria-label="Quitar '+c.t+'">\u2715</button></li>'; });
-  $('#sl-lista').innerHTML=h; $('#sl-vacio').hidden=n>0; slCat(); }
+  $('#sl-lista').innerHTML=h; $('#sl-vacio').hidden=n>0; $('#sl-fin').hidden=n===0; if(typeof slEstado==='function') slEstado(); slCat(); }
 function slCopia(){ if(!SL.lista.length) return; var tx='Mi setlist ideal de Jirafa Ardiendo\n'+SL.lista.map(function(i,k){ return (k+1)+'. '+SLI[i].t; }).join('\n');
   var ok=function(){ $('#sl-msj').textContent='Copiado.'; };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok,function(){ $('#sl-msj').textContent='No se pudo copiar.'; }); else { var t=document.createElement('textarea'); t.value=tx; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){} t.remove(); } }
