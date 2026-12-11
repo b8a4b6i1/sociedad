@@ -179,6 +179,14 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .lnk{background:none;border:0;color:var(--cyan);text-decoration:underline;font:19px 'VT323',monospace;min-height:44px;cursor:pointer;justify-self:start;padding:0}
 .sl-barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:2px solid var(--lime);padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:20px 'VT323',monospace;color:var(--lime)}
 .sl-barra .btn{min-height:48px;font-size:20px}
+.sl-l li{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sl-l li::before{display:none!important}
+.sl-pos{width:2ch;text-align:right;color:var(--mag);font:20px 'VT323',monospace}
+.sl-grip{touch-action:none;cursor:grab;min-width:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-color:transparent;background:transparent}
+.sl-del{display:inline-flex;align-items:center;justify-content:center}
+.sl-l li.arr{position:relative;z-index:6;background:#f3f3f3;border:2px solid var(--lime);box-shadow:4px 4px 0 #000;opacity:.97;cursor:grabbing}
+body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
+.sl-ayuda{margin:0 0 8px}
 .sl-env{margin-top:22px;border-top:2px dashed var(--lime);padding-top:16px;display:grid;gap:10px}
 .sl-env label{font:24px 'VT323',monospace;color:var(--lime)}
 .sl-env input{font:20px 'VT323',monospace;min-height:48px;padding:8px 12px;border:2px solid var(--lime);border-radius:8px;background:#fff;color:#000;width:100%;box-sizing:border-box}
@@ -291,7 +299,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
       <p class="sl-vacio" id="sl-vacio">Tu lista está vacía. Abre un disco y toca + para agregar canciones.</p>
       <div id="sl-paso2" class="sl-p2" hidden><button type="button" class="lnk" id="sl-volver">&larr; Seguir eligiendo</button></div>
       <div class="sl-grid">
-        <div id="sl-col-l"><h2 class="sl-h" id="sl-hl">Mi lista</h2><ol class="sl-l" id="sl-lista" aria-labelledby="sl-hl"></ol>
+        <div id="sl-col-l"><h2 class="sl-h" id="sl-hl">Mi lista</h2><p class="dim sl-ayuda" id="sl-ayuda">Para ordenar, mantén presionada una canción y arrástrala. En computador, solo arrástrala.</p><ol class="sl-l" id="sl-lista" aria-labelledby="sl-hl"></ol>
           <div class="sl-fin" id="sl-fin" hidden>
             <button type="button" class="btn pri" id="sl-abrir">Enviar a Jirafa Ardiendo</button>
             <form class="sl-env" id="sl-env" novalidate hidden><label for="sl-correo">Correo de tu credencial</label>
@@ -397,14 +405,36 @@ function slEstado(){ var n=SL.lista.length; if(n===0) paso=1; var p=$('#p-setlis
 function slPinta(){ var n=SL.lista.length;
   $('#sl-n').textContent=n+' de '+MAXC+' canciones'; $('#sl-fill').style.width=(n/MAXC*100)+'%';
   var h=''; SL.lista.forEach(function(id,i){ var c=SLI[id];
-    h+='<li><span class="sl-nom">'+c.t+'</span>'
-     +'<button type="button" class="sl-b" data-mv="-1" data-i="'+i+'" aria-label="Subir '+c.t+'"'+(i===0?' disabled':'')+'>\u2191</button>'
-     +'<button type="button" class="sl-b" data-mv="1" data-i="'+i+'" aria-label="Bajar '+c.t+'"'+(i===n-1?' disabled':'')+'>\u2193</button>'
-     +'<button type="button" class="sl-b" data-del="'+i+'" aria-label="Quitar '+c.t+'">\u2715</button></li>'; });
-  $('#sl-lista').innerHTML=h; $('#sl-vacio').hidden=n>0; $('#sl-fin').hidden=n===0; if(typeof slEstado==='function') slEstado(); slCat(); }
+    h+='<li data-id="'+id+'"><button type="button" class="sl-b sl-grip" data-i="'+i+'" aria-label="Mover '+c.t+'. Con las flechas arriba y abajo cambias su posición." title="Arrastra para ordenar">'+GRIP+'</button><span class="sl-pos">'+(i+1)+'</span><span class="sl-nom">'+c.t+'</span>'
+     +'<button type="button" class="sl-b sl-del" data-del="'+i+'" aria-label="Quitar '+c.t+'" title="Quitar">'+BASURA+'</button></li>'; });
+  $('#sl-lista').innerHTML=h; $('#sl-vacio').hidden=n>0; $('#sl-ayuda').hidden=n<2; $('#sl-fin').hidden=n===0; if(typeof slEstado==='function') slEstado(); slCat(); }
 function slCopia(){ if(!SL.lista.length) return; var tx='Mi setlist ideal de Jirafa Ardiendo\n'+SL.lista.map(function(i,k){ return (k+1)+'. '+SLI[i].t; }).join('\n');
   var ok=function(){ $('#sl-msj').textContent='Copiado.'; };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok,function(){ $('#sl-msj').textContent='No se pudo copiar.'; }); else { var t=document.createElement('textarea'); t.value=tx; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){} t.remove(); } }
+var GRIP='<svg viewBox="0 0 12 18" width="14" height="20" aria-hidden="true" fill="currentColor"><rect x="1" y="2" width="3" height="3"/><rect x="8" y="2" width="3" height="3"/><rect x="1" y="7.5" width="3" height="3"/><rect x="8" y="7.5" width="3" height="3"/><rect x="1" y="13" width="3" height="3"/><rect x="8" y="13" width="3" height="3"/></svg>',
+  BASURA='<svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 5h14M8 5V2.5h4V5M5 5l1 12.5h8L15 5M8.5 8.5v6M11.5 8.5v6"/></svg>';
+function slMueve(i,j){ if(j<0||j>=SL.lista.length||i===j) return; var x=SL.lista.splice(i,1)[0]; SL.lista.splice(j,0,x); slGuarda(); slPinta();
+  var g=$$('#sl-lista .sl-grip')[j]; if(g) g.focus(); $('#sl-msj').textContent=SLI[x].t+', posición '+(j+1)+' de '+SL.lista.length+'.'; }
+var DR=null;
+function drTick(){ if(!DR||!DR.on) return; var li=DR.li, y=DR.cy+window.scrollY, r;
+  if(DR.cy<70) window.scrollBy(0,-12); else if(DR.cy>innerHeight-70) window.scrollBy(0,12);
+  y=DR.cy+window.scrollY; li.style.transform='translateY('+(y-DR.y0)+'px)';
+  var pv=li.previousElementSibling, nx=li.nextElementSibling; r=li.getBoundingClientRect(); var c=r.top+r.height/2;
+  if(pv){ var rp=pv.getBoundingClientRect(); if(c<rp.top+rp.height/2){ DR.y0-=pv.offsetHeight; li.parentNode.insertBefore(li,pv); li.style.transform='translateY('+(y-DR.y0)+'px)'; return; } }
+  if(nx){ var rn=nx.getBoundingClientRect(); if(c>rn.top+rn.height/2){ DR.y0+=nx.offsetHeight; li.parentNode.insertBefore(nx,li); li.style.transform='translateY('+(y-DR.y0)+'px)'; } } }
+function drInicia(){ var d=DR; if(!d||d.on) return; d.on=true; d.y0=d.py; d.li.classList.add('arr'); try{ d.li.setPointerCapture(d.id); }catch(e){} document.body.classList.add('arrastrando'); if(navigator.vibrate) try{ navigator.vibrate(15); }catch(e){} d.t=setInterval(drTick,16); drTick(); }
+function drFin(ok){ if(!DR) return; var d=DR; DR=null; clearTimeout(d.h); clearInterval(d.t); document.body.classList.remove('arrastrando');
+  if(d.on){ var ids=$$('#sl-lista li').map(function(l){ return l.dataset.id; }); if(ok&&ids.length===SL.lista.length){ var ant=SL.lista.join(); SL.lista=ids; slGuarda(); if(ids.join()!==ant) $('#sl-msj').textContent=SLI[d.li.dataset.id].t+', posición '+(ids.indexOf(d.li.dataset.id)+1)+' de '+ids.length+'.'; } slPinta(); } }
+document.addEventListener('pointerdown',function(e){ var li=e.target.closest&&e.target.closest('#sl-lista li'); if(!li||e.target.closest('.sl-del')||(e.pointerType==='mouse'&&e.button!==0)) return;
+  var grip=!!e.target.closest('.sl-grip'); DR={li:li,id:e.pointerId,sx:e.clientX,sy:e.clientY,cy:e.clientY,py:e.clientY+window.scrollY,on:false,touch:e.pointerType!=='mouse',grip:grip};
+  if(DR.touch&&!grip){ DR.h=setTimeout(drInicia,380); } else if(DR.touch&&grip){ drInicia(); } });
+document.addEventListener('pointermove',function(e){ if(!DR||e.pointerId!==DR.id) return; DR.cy=e.clientY;
+  if(!DR.on){ var mv=Math.hypot(e.clientX-DR.sx,e.clientY-DR.sy); if(DR.touch){ if(mv>8){ clearTimeout(DR.h); DR=null; } } else if(mv>4) drInicia(); } else e.preventDefault(); });
+document.addEventListener('pointerup',function(e){ if(DR&&e.pointerId===DR.id) drFin(true); });
+document.addEventListener('pointercancel',function(e){ if(DR&&e.pointerId===DR.id) drFin(false); });
+document.addEventListener('touchmove',function(e){ if(DR&&DR.on&&e.cancelable) e.preventDefault(); },{passive:false});
+document.addEventListener('contextmenu',function(e){ if(e.target.closest&&e.target.closest('#sl-lista li')) e.preventDefault(); });
+document.addEventListener('keydown',function(e){ var g=e.target.closest&&e.target.closest('.sl-grip'); if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown')) return; e.preventDefault(); var i=+g.dataset.i; slMueve(i,i+(e.key==='ArrowUp'?-1:1)); });
 function slTexto(){ return 'Mi setlist ideal de Jirafa Ardiendo\n'+SL.lista.map(function(i,k){ return (k+1)+'. '+SLI[i].t; }).join('\n'); }
 function slCompartir(){ if(!SL.lista.length){ $('#sl-msj').textContent='Elige al menos una canción.'; return; }
   if(navigator.share){ navigator.share({title:'Mi setlist ideal de Jirafa Ardiendo',text:slTexto()}).catch(function(e){ if(e&&e.name!=='AbortError') slCopia(); }); } else slCopia(); }
