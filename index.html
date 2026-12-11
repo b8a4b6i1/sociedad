@@ -166,7 +166,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .sl-vacio{color:var(--dim);margin:0}
 .sl-acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .sl-acc .btn{min-height:48px;font-size:20px}
-.sl-fin[hidden],.sl-env[hidden],.sl-barra[hidden],.sl-p2[hidden],#sl-col-l[hidden]{display:none!important}
+.sl-fin[hidden],.sl-env[hidden],#sl-hist[hidden],.sl-barra[hidden],.sl-p2[hidden],#sl-col-l[hidden]{display:none!important}
 @media(max-width:999px){#p-setlist[data-paso="1"] #sl-col-l{display:none}#p-setlist[data-paso="2"] .sl-izq{display:none}#p-setlist[data-paso="1"]{padding-bottom:80px}}
 @media(min-width:1000px){.sl-barra,.sl-p2{display:none!important}}
 .btn.pri{background:var(--lime);color:#fff}
@@ -311,7 +311,12 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
               <input id="sl-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-env-a" placeholder="tu@correo.cl">
               <button type="submit" class="btn pri" id="sl-enviar">Enviar mi lista</button></form>
             <p class="sl-t">También puedes</p>
-            <div class="sl-acc"><button type="button" class="btn sec" id="sl-compartir">Compartir</button><button type="button" class="btn sec" id="sl-img">Descargar imagen</button><button type="button" class="btn sec" id="sl-copiar">Copiar</button></div>
+            <div class="sl-acc"><button type="button" class="btn sec" id="sl-compartir">Compartir</button><button type="button" class="btn sec" id="sl-hbtn">Compartir en historia</button><button type="button" class="btn sec" id="sl-img">Descargar imagen</button><button type="button" class="btn sec" id="sl-copiar">Copiar</button></div>
+            <form class="sl-env" id="sl-hist" novalidate hidden><label for="sl-hcorreo">Correo de tu credencial</label>
+              <p class="dim" id="sl-hist-a">Para poner tu nombre y tu código en la historia. Solo se usa para eso.</p>
+              <input id="sl-hcorreo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-hist-a" placeholder="tu@correo.cl">
+              <button type="submit" class="btn pri" id="sl-hgo">Crear historia</button>
+              <button type="button" class="lnk" id="sl-hsin">Hacerla sin mi nombre</button></form>
             <button type="button" class="lnk" id="sl-borrar">Vaciar lista</button>
           </div>
           <p class="dim" id="sl-msj" aria-live="polite"></p>
@@ -392,7 +397,7 @@ function fm(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; retur
 var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; }); });
 function setlist(){ if(SL) return; SL={lista:[]};
   try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }).slice(0,MAXC); }catch(e){}
-  $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-env').addEventListener('submit',slEnviar); $('#sl-abrir').addEventListener('click',function(){ var f=$('#sl-env'); f.hidden=!f.hidden; if(!f.hidden) $('#sl-correo').focus(); }); if(typeof slPasos==='function') slPasos();
+  $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-hbtn').addEventListener('click',slHistoria); $('#sl-hist').addEventListener('submit',slHistSub); $('#sl-hsin').addEventListener('click',function(){ $('#sl-hist').hidden=true; slFuentes().then(function(){ slCrea(null); }); }); $('#sl-env').addEventListener('submit',slEnviar); $('#sl-abrir').addEventListener('click',function(){ var f=$('#sl-env'); f.hidden=!f.hidden; if(!f.hidden) $('#sl-correo').focus(); }); if(typeof slPasos==='function') slPasos();
   $('#sl-borrar').addEventListener('click',function(){ if(SL.lista.length&&confirm('¿Vaciar tu setlist?')){ SL.lista=[]; slGuarda(); slPinta(); } });
   slPinta(); }
 function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} }
@@ -450,18 +455,54 @@ function slCompartir(){ if(!SL.lista.length){ $('#sl-msj').textContent='Elige al
   if(navigator.share){ navigator.share({title:'Mi setlist ideal de Jirafa Ardiendo',text:slTexto()}).catch(function(e){ if(e&&e.name!=='AbortError') slCopia(); }); } else slCopia(); }
 function slImagen(){ if(!SL.lista.length){ $('#sl-msj').textContent='Elige al menos una canción.'; return; }
   var fs0=(document.fonts&&document.fonts.load)?Promise.all(['700 46px JB','400 36px JB','130px "Jacquard 12"'].map(function(f){ return document.fonts.load(f); })):Promise.resolve(); fs0.catch(function(){}).then(slImg2); }
-function slImg2(){ var cv=document.createElement('canvas'); cv.width=1080; cv.height=1920; var cx=cv.getContext('2d'), W=1080, H=1920, n=SL.lista.length;
+function slxToks(t){ var o=[], c=''; for(var i=0;i<t.length;i++){ c+=t[i]; if(t[i]===' '||(t[i]==='.'&&/\d/.test(t[i+1]||'')&&/\d/.test(t[i-1]||''))){ o.push(c); c=''; } } if(c) o.push(c); return o; }
+function slxTw(cx,x){ return cx.measureText(x.replace(/\s+$/,'')).width; }
+function slxWrap(cx,t,w){ var ws=[]; slxToks(t).forEach(function(x){ if(slxTw(cx,x)<=w) ws.push(x); else { var c2=''; for(var i=0;i<x.length;i++){ if(cx.measureText(c2+x[i]).width>w){ ws.push(c2); c2=''; } c2+=x[i]; } if(c2) ws.push(c2); } });
+  var l=[], c=''; ws.forEach(function(x){ var n=c+x; if(slxTw(cx,n)>w&&c){ l.push(c.replace(/\s+$/,'')); c=x; } else c=n; }); l.push(c.replace(/\s+$/,'')); return l; }
+function slxLayout(cx,T,w,hmax){ var cols=T.length>12?2:1, gap=36, cw=(w-gap*(cols-1))/cols, r;
+  for(var fs=(cols===1?54:42); fs>=14; fs--){ var lh=fs*1.2, ga=fs*.26; cx.font='700 '+fs+'px JB'; var wn=cx.measureText('00. ').width; cx.font='400 '+fs+'px JB';
+    var wmax=0; T.forEach(function(t){ slxToks(t).forEach(function(q){ wmax=Math.max(wmax,slxTw(cx,q)); }); }); if(wmax>cw-wn&&fs>14) continue;
+    var L=T.map(function(t){ return slxWrap(cx,t,cw-wn); }), hs=L.map(function(l){ return l.length*lh+ga; }), best, k=T.length;
+    if(cols===2){ best=1e9; for(var s2=1;s2<T.length;s2++){ var a1=0,b1=0,i; for(i=0;i<s2;i++) a1+=hs[i]; for(i=s2;i<T.length;i++) b1+=hs[i]; var m=Math.max(a1,b1); if(m<best){ best=m; k=s2; } } }
+    else best=hs.reduce(function(a,b){ return a+b; },0);
+    r={fs:fs,lh:lh,wn:wn,L:L,hs:hs,k:k,cols:cols,cw:cw,gap:gap,used:best}; if(best<=hmax) break; }
+  return r; }
+function slxDibuja(cx,r,x,y){ for(var c=0;c<r.cols;c++){ var yy=y, x0=x+c*(r.cw+r.gap), a=c?r.k:0, b=c?r.L.length:r.k;
+  for(var i=a;i<b;i++){ cx.font='700 '+r.fs+'px JB'; cx.fillStyle=CNC['--cm']; cx.fillText((i+1)+'.',x0,yy); cx.font='400 '+r.fs+'px JB'; cx.fillStyle=CNC['--tx'];
+    r.L[i].forEach(function(s,j){ cx.fillText(s,x0+r.wn,yy+j*r.lh); }); yy+=r.hs[i]; } } }
+function slPerfil(){ try{ var p=JSON.parse(localStorage.getItem('socix-perfil')||'null'); return (p&&p.num&&p.nombre)?p:null; }catch(e){ return null; } }
+function slLienzo(perfil){ var W=1080, H=1920, cv=document.createElement('canvas'); cv.width=W; cv.height=H; var cx=cv.getContext('2d'), T=SL.lista.map(function(i){ return SLI[i].t; });
   var cen=function(t,y){ cx.fillText(t,(W-cx.measureText(t).width)/2,y); };
+  cx.textBaseline='top'; var AT=270, AB=1650, TZ=470, FT=perfil?210:110, PAD=80;
   cx.fillStyle=CNC['--bg']; cx.fillRect(0,0,W,H);
-  cx.strokeStyle=CNC['--px']; cx.lineWidth=6; cx.setLineDash([18,14]); cx.strokeRect(40,40,W-80,H-80); cx.setLineDash([]);
-  cx.textBaseline='top'; cx.fillStyle=CNC['--px']; cx.font='700 46px JB'; cen('SOCIEDAD DE APRECIO',110); cen('A JIRAFA ARDIENDO',168);
-  cx.fillStyle=CNC['--cm']; cx.font='130px "Jacquard 12"'; cen('mi setlist ideal',250);
-  var y0=440, y1=1740, lh=Math.min(64,(y1-y0)/n), fs=Math.max(22,Math.floor(lh*.66)), x=110, ancho=W-2*x;
-  SL.lista.forEach(function(id,i){ var t=SLI[id].t, f=fs, num=(i+1)+'.'; cx.font='700 '+f+'px JB'; var wn=cx.measureText('00. ').width;
-    cx.font='400 '+f+'px JB'; while(cx.measureText(t).width>ancho-wn&&f>14){ f-=1; cx.font='400 '+f+'px JB'; }
-    var y=y0+i*lh+(lh-f)/2; cx.fillStyle=CNC['--cm']; cx.font='700 '+fs+'px JB'; cx.fillText(num,x,y); cx.fillStyle=CNC['--tx']; cx.font='400 '+f+'px JB'; cx.fillText(t,x+wn,y); });
-  cx.fillStyle=CNC['--px']; cx.font='400 30px JB'; cen(n+' de '+MAXC+' canciones',1790); cx.fillStyle=CNC['--cm']; cen('ultima-version-del-mundo',1840);
-  var a=document.createElement('a'); a.download='setlist-jirafa-ardiendo.png'; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); $('#sl-msj').textContent='Imagen descargada.'; }
+  var rg=cx.createRadialGradient(790,560,20,790,560,560); rg.addColorStop(0,'rgba(255,43,214,.42)'); rg.addColorStop(1,'rgba(255,43,214,0)'); cx.fillStyle=rg; cx.fillRect(0,0,W,H);
+  var px0=40, pw0=W-80, padx=40, r=slxLayout(cx,T,pw0-padx*2,(AB-AT)-TZ-FT-PAD), ph0=Math.round(r.used+PAD), blockH=TZ+ph0+FT, Y=AT+Math.max(0,((AB-AT)-blockH)/2), top=Y+TZ;
+  cx.fillStyle=CNC['--px']; cx.font='72px "Jacquard 12"'; cx.fillText('Jirafa Ardiendo',76,Y);
+  cx.fillStyle=CNC['--cm']; cx.font='136px "Jacquard 12"'; ['mi','setlist','ideal'].forEach(function(t,i){ cx.fillText(t,76,Y+86+i*116); });
+  cx.fillStyle=CNC['--osc']; cx.fillRect(px0,top,pw0,ph0); slxDibuja(cx,r,px0+padx,top+PAD/2);
+  if(PXC.complete&&PXC.naturalWidth){ var ph=500, pw=ph*PXC.naturalWidth/PXC.naturalHeight; cx.drawImage(PXC,W-pw-34,top-ph+28,pw,ph); }
+  var fy=top+ph0+34; cx.fillStyle=CNC['--px']; cx.font='400 28px JB'; cen(T.length+(T.length===1?' canción':' canciones')+' · ultima-version-del-mundo',fy);
+  cx.fillStyle='rgba(242,242,242,.6)'; cx.font='400 24px JB'; cen('SOCIEDAD DE APRECIO A JIRAFA ARDIENDO',fy+48);
+  if(perfil){ cx.fillStyle=CNC['--tx']; cx.font='700 34px JB'; cen(perfil.nombre,fy+92); cx.fillStyle=CNC['--cm']; cx.font='700 28px JB'; cen('soci+ '+perfil.num,fy+138); }
+  cx.fillStyle='rgba(0,0,0,.18)'; for(var yy=0;yy<H;yy+=4) cx.fillRect(0,yy,W,1);
+  return cv; }
+function slFuentes(){ var f=(document.fonts&&document.fonts.load)?Promise.all(['700 40px JB','400 40px JB','100px "Jacquard 12"'].map(function(x){ return document.fonts.load(x); })):Promise.resolve(); var p=new Promise(function(ok){ if(PXC.complete) ok(); else { PXC.addEventListener('load',ok); PXC.addEventListener('error',ok); setTimeout(ok,3000); } }); return Promise.all([f.catch(function(){}),p]); }
+function slDescarga(cv){ var a=document.createElement('a'); a.download='setlist-jirafa-ardiendo.png'; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
+function slImg2(){ slDescarga(slLienzo(slPerfil())); $('#sl-msj').textContent='Imagen descargada.'; }
+function slCrea(perfil){ var m=$('#sl-msj'); m.textContent='Preparando tu historia…';
+  slFuentes().then(function(){ var cv=slLienzo(perfil);
+    cv.toBlob(function(bl){ if(!bl){ slDescarga(cv); m.textContent='Imagen descargada. Súbela a tu historia desde la galería.'; return; }
+      var f; try{ f=new File([bl],'setlist-jirafa-ardiendo.png',{type:'image/png'}); }catch(e){ f=null; }
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){ navigator.share({files:[f],title:'Mi setlist ideal de Jirafa Ardiendo'}).then(function(){ m.textContent='Listo. Elige Instagram y luego Historias.'; }).catch(function(e){ if(e&&e.name==='AbortError') m.textContent=''; else { slDescarga(cv); m.textContent='Imagen descargada. Súbela a tu historia desde la galería.'; } }); }
+      else { slDescarga(cv); m.textContent='Imagen descargada. Súbela a tu historia desde la galería.'; } },'image/png'); }).catch(function(){ m.textContent='No pudimos crear la imagen. Inténtalo de nuevo.'; }); }
+function slHistoria(){ if(!SL.lista.length){ $('#sl-msj').textContent='Elige al menos una canción.'; return; }
+  var p=slPerfil(); if(p){ $('#sl-hist').hidden=true; slCrea(p); } else { $('#sl-hist').hidden=false; $('#sl-hcorreo').focus(); } }
+function slHistSub(e){ e.preventDefault(); var m=$('#sl-msj'), c=$('#sl-hcorreo').value.trim().toLowerCase(), b=$('#sl-hgo');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ m.textContent='Revisa tu correo, parece incompleto.'; $('#sl-hcorreo').focus(); return; }
+  b.disabled=true; m.textContent='Buscando tu credencial…';
+  rpc('datos_socix',{p_correo:c}).then(function(r){ var q=String(r).split('|'); var p={num:q[0],nombre:(q.slice(1).join('|')||'').trim()}; if(!/^JA-\d{4,}$/.test(p.num)||!p.nombre) throw new Error('formato'); try{ localStorage.setItem('socix-perfil',JSON.stringify(p)); }catch(x){} $('#sl-hist').hidden=true; slCrea(p); })
+    .catch(function(er){ if(String(er).indexOf('no-socix')>=0){ m.innerHTML='Ese correo no tiene credencial. <a href="#carnet" data-ir="carnet">Saca tu credencial</a> o crea la historia sin tu nombre.'; } else m.textContent='No pudimos buscar tu credencial ahora. Puedes crear la historia sin tu nombre.'; })
+    .then(function(){ b.disabled=false; }); }
 function slEnviar(e){ e.preventDefault(); var m=$('#sl-msj'), c=$('#sl-correo').value.trim().toLowerCase(), b=$('#sl-enviar');
   if(!SL.lista.length){ m.textContent='Elige al menos una canción.'; return; }
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ m.textContent='Revisa tu correo, parece incompleto.'; $('#sl-correo').focus(); return; }
@@ -535,7 +576,7 @@ function carnet(){
     ['#cn-desde','#cn-rango'].forEach(function(q){ $(q).addEventListener('change',cnPinta); });
     $('#cn-bajar').addEventListener('click',function(){
       if(!cnValida()) return; var est=$('#cn-estado'), b=this; b.disabled=true; est.textContent='pidiendo tu número…';
-      cnPedir().then(function(num){ cnNumero=num; try{ localStorage.setItem('uvdm-socix',num); }catch(e){} cnPinta(); est.textContent='eres '+num+'. bienvenid+ a la Sociedad.'; cnBajar(); })
+      cnPedir().then(function(num){ cnNumero=num; try{ localStorage.setItem('uvdm-socix',num); var nn=($('#cn-nombre').value||'').trim(); if(nn) localStorage.setItem('socix-perfil',JSON.stringify({num:num,nombre:nn})); }catch(e){} cnPinta(); est.textContent='eres '+num+'. bienvenid+ a la Sociedad.'; cnBajar(); })
         .catch(function(){ cnPinta(); est.textContent='no pudimos asignar tu número ahora. te dejamos la credencial sin número; inténtalo más tarde.'; cnBajar(); })
         .then(function(){ b.disabled=false; });
     });
