@@ -25,18 +25,26 @@ body{margin:0;min-height:100vh;min-height:100dvh;color:var(--txt);font:16px/1.65
  background-color:#dcdcdc;background-image:radial-gradient(60% 45% at 15% 20%,#f5f5f5 0%,transparent 70%),radial-gradient(55% 50% at 85% 15%,#bdbdbd 0%,transparent 70%),radial-gradient(60% 55% at 70% 75%,#ececec 0%,transparent 70%),radial-gradient(55% 55% at 20% 85%,#c9c9c9 0%,transparent 70%),radial-gradient(40% 40% at 50% 50%,#e2e2e2 0%,transparent 75%);
  background-size:140% 140%;background-attachment:fixed;animation:wall 40s ease-in-out infinite alternate}
 @keyframes wall{0%{background-position:0 0}100%{background-position:100% 100%}}
-html::before,html::after,body::before,body::after{content:'';position:fixed;left:0;width:200vw;height:70px;image-rendering:pixelated;pointer-events:none;z-index:0;will-change:transform;animation:nube 100s linear infinite}
+html::before,html::after,body::before,body::after{content:'';position:fixed;left:0;width:230vw;height:70px;image-rendering:pixelated;pointer-events:none;z-index:0;will-change:transform;animation:nube 100s linear infinite}
 html::before{top:112px;background:url(a/nube-blanca.svg) 3vw 4px/auto 12px no-repeat,url(a/nube-blanca.svg) 19vw 22px/auto 10px no-repeat,url(a/nube-blanca.svg) 36vw 0px/auto 14px no-repeat,url(a/nube-blanca.svg) 52vw 26px/auto 10px no-repeat,url(a/nube-blanca.svg) 70vw 10px/auto 12px no-repeat,url(a/nube-blanca.svg) 86vw 30px/auto 14px no-repeat,url(a/nube-blanca.svg) 104vw 2px/auto 10px no-repeat,url(a/nube-blanca.svg) 121vw 20px/auto 12px no-repeat,url(a/nube-blanca.svg) 139vw 8px/auto 14px no-repeat,url(a/nube-blanca.svg) 157vw 28px/auto 10px no-repeat,url(a/nube-blanca.svg) 174vw 0px/auto 12px no-repeat,url(a/nube-blanca.svg) 190vw 24px/auto 10px no-repeat;animation-duration:210s;animation-delay:-90s}
 body::before{top:132px;background:url(a/nube-blanca.svg) 9vw 10px/auto 22px no-repeat,url(a/nube-blanca.svg) 34vw 34px/auto 18px no-repeat,url(a/nube-blanca.svg) 60vw 2px/auto 24px no-repeat,url(a/nube-blanca.svg) 88vw 28px/auto 20px no-repeat,url(a/nube-blanca.svg) 115vw 18px/auto 26px no-repeat,url(a/nube-blanca.svg) 141vw 0px/auto 18px no-repeat,url(a/nube-blanca.svg) 168vw 32px/auto 22px no-repeat,url(a/nube-blanca.svg) 189vw 14px/auto 24px no-repeat;animation-duration:130s;animation-delay:-50s}
 body::after{bottom:56px;background:url(a/nube-blanca.svg) 20vw 26px/auto 20px no-repeat,url(a/nube-blanca.svg) 47vw 2px/auto 24px no-repeat,url(a/nube-blanca.svg) 73vw 30px/auto 18px no-repeat,url(a/nube-blanca.svg) 99vw 10px/auto 22px no-repeat,url(a/nube-blanca.svg) 126vw 34px/auto 20px no-repeat,url(a/nube-blanca.svg) 153vw 4px/auto 26px no-repeat,url(a/nube-blanca.svg) 180vw 20px/auto 18px no-repeat;animation-duration:110s;animation-delay:-30s}
 html::after{bottom:6px;background:url(a/nube-blanca.svg) 6vw 18px/auto 40px no-repeat,url(a/nube-blanca.svg) 52vw 0px/auto 34px no-repeat,url(a/nube-blanca.svg) 98vw 26px/auto 44px no-repeat,url(a/nube-blanca.svg) 143vw 6px/auto 36px no-repeat,url(a/nube-blanca.svg) 186vw 30px/auto 40px no-repeat;animation-duration:60s;animation-delay:-20s}
-@keyframes nube{from{transform:translateX(-200vw)}to{transform:translateX(100vw)}}
-.avion,.ser{position:fixed;left:0;display:block;pointer-events:none;z-index:1;image-rendering:pixelated;background:no-repeat 0 0/100% 100%;will-change:transform;transform:translateX(-120px)}
-.avion{top:126px;width:78px;height:30px;background-image:url(a/avion.svg);animation:avion 55s linear -45s infinite}
+@keyframes nube{from{transform:translateX(-230vw)}to{transform:translateX(100vw)}}
+.avion,.ser,.globo,.fantasma,.pez,.medusa{position:fixed;left:0;display:block;pointer-events:none;z-index:1;image-rendering:pixelated;background:no-repeat 0 0/100% 100%;will-change:transform;transform:translateX(-120px)}
+.globo{top:96px;width:36px;height:54px;background-image:url(a/globo.svg);animation:globo 80s linear -20s infinite}
+.fantasma{top:240px;width:42px;height:42px;background-image:url(a/fantasma.svg);animation:fant 70s linear -50s infinite}
+.pez{top:62%;width:48px;height:48px;background-image:url(a/pez.svg);animation:pez 120s linear -30s infinite}
+.medusa{top:170px;width:42px;height:42px;background-image:url(a/medusa.svg);animation:med 100s linear -75s infinite}
+@keyframes globo{0%{transform:translate(calc(100vw + 60px),0)}6%{transform:translate(70vw,-12px)}12%{transform:translate(40vw,8px)}18%{transform:translate(10vw,-10px)}25%,100%{transform:translate(-80px,0)}}
+@keyframes fant{0%{transform:translate(-60px,0)}8%{transform:translate(25vw,-18px)}16%{transform:translate(50vw,14px)}24%{transform:translate(75vw,-16px)}32%,100%{transform:translate(calc(100vw + 60px),0)}}
+@keyframes pez{0%{transform:translate(-70px,0)}6%{transform:translate(30vw,16px)}12%{transform:translate(60vw,-12px)}18%,100%{transform:translate(calc(100vw + 70px),10px)}}
+@keyframes med{0%{transform:translate(calc(100vw + 60px),0)}7%{transform:translate(65vw,-20px)}14%{transform:translate(35vw,16px)}21%{transform:translate(8vw,-14px)}28%,100%{transform:translate(-70px,0)}}
+.avion{top:126px;width:108px;height:54px;background-image:url(a/avion.svg);animation:avion 55s linear -45s infinite}
 .ser{bottom:34px;width:45px;height:54px;background-image:url(a/ser.svg);animation:ser 95s linear -80s infinite}
 @keyframes avion{0%{transform:translate(-100px,10px) rotate(4deg)}4%{transform:translate(18vw,-6px) rotate(-3deg)}8%{transform:translate(38vw,8px) rotate(5deg)}12%{transform:translate(58vw,-8px) rotate(-4deg)}16%{transform:translate(80vw,6px) rotate(4deg)}20%,100%{transform:translate(calc(100vw + 100px),-4px) rotate(-2deg)}}
 @keyframes ser{0%{transform:translate(-80px,20px)}5%{transform:translate(20vw,-14px)}10%{transform:translate(40vw,12px)}15%{transform:translate(60vw,-12px)}20%{transform:translate(80vw,10px)}25%,100%{transform:translate(calc(100vw + 80px),-10px)}}
-@media(prefers-reduced-motion:reduce){.avion,.ser{display:none}html::before,html::after,body::before,body::after{animation:none;transform:none}}
+@media(prefers-reduced-motion:reduce){.avion,.ser,.globo,.fantasma,.pez,.medusa{display:none}html::before,html::after,body::before,body::after{animation:none;transform:none}}
 button,input,select,textarea,label,summary{touch-action:manipulation}
 a{color:var(--cyan)}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -193,7 +201,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
       <button role="tab" id="t-votaciones" aria-controls="p-votaciones" aria-selected="false" data-p="votaciones" tabindex="-1">Votaciones</button>
     </div>
 
-<div aria-hidden="true"><i class="avion"></i><i class="ser"></i></div>
+<div aria-hidden="true"><i class="avion"></i><i class="ser"></i><i class="globo"></i><i class="fantasma"></i><i class="pez"></i><i class="medusa"></i></div>
 <main>
 <div class="win bien" id="bien" role="dialog" aria-labelledby="bien-t">
   <div class="win-title"><span class="win-close"></span><span class="win-bars"></span><span class="win-name">bienvenida.txt</span><span class="win-bars"></span></div>
@@ -290,13 +298,13 @@ input::placeholder{color:#b3b3b3;opacity:1}
 
     <section class="pane" id="p-fondos" role="tabpanel" aria-labelledby="t-fondos" hidden>
       <h1>Fondos de pantalla</h1>
-      <p>Para computador. Todas las descargas son en color. 16:9 sirve para la mayoría de las pantallas; 16:10 es para MacBook.</p>
+      <p><b>Todas las descargas son en color.</b> 16:9 sirve para la mayoría de las pantallas; 16:10 es para MacBook.</p>
       <div class="fondos"><div class="fondo"><img src="a/fondos/verde-16x9.webp" alt="Fondo de pantalla verde: Proxy y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo verde</h2><div class="dl"><a href="a/fondos/verde-16x9.webp" download="jirafa-ardiendo-verde-16x9.webp">descargar 16:9</a><a href="a/fondos/verde-16x10.webp" download="jirafa-ardiendo-verde-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/oscuro-16x9.webp" alt="Fondo de pantalla oscuro: Proxy y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo oscuro</h2><div class="dl"><a href="a/fondos/oscuro-16x9.webp" download="jirafa-ardiendo-oscuro-16x9.webp">descargar 16:9</a><a href="a/fondos/oscuro-16x10.webp" download="jirafa-ardiendo-oscuro-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/claro-16x9.webp" alt="Fondo de pantalla claro: Proxy y el nombre de la banda" width="2560" height="1440" loading="lazy"><h2>Fondo claro</h2><div class="dl"><a href="a/fondos/claro-16x9.webp" download="jirafa-ardiendo-claro-16x9.webp">descargar 16:9</a><a href="a/fondos/claro-16x10.webp" download="jirafa-ardiendo-claro-16x10.webp">descargar 16:10</a></div></div><div class="fondo"><img src="a/fondos/arte-16x9.webp" alt="Fondo de pantalla con el arte completo del disco" width="2560" height="1440" loading="lazy"><h2>Arte del disco</h2><div class="dl"><a href="a/fondos/arte-16x9.webp" download="jirafa-ardiendo-arte-16x9.webp">descargar 16:9</a><a href="a/fondos/arte-16x10.webp" download="jirafa-ardiendo-arte-16x10.webp">descargar 16:10</a></div></div></div>
     </section>
 
     <section class="pane" id="p-votaciones" role="tabpanel" aria-labelledby="t-votaciones" hidden>
       <h1>Votaciones de la Sociedad</h1>
-      <p>La Sociedad va a votar cosas. Preguntas con opciones cerradas, una por soci+, con tu número de credencial.</p>
+      <p>La Sociedad de Aprecio a Jirafa Ardiendo votará por cosas que afectarán directamente el destino de la banda. Solo podrán votar los soci+s con credencial.</p>
       <div class="prox">
         <p class="mag">Todavía no hay votaciones abiertas.</p>
         <p>Cuando se abra la primera aparecerá aquí, y avisaremos por correo a quienes tengan credencial.</p>
