@@ -145,6 +145,8 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .fondo .dl a:hover{background:var(--lime);color:#fff}
 /* setlist */
 .sl-bar{position:sticky;top:32px;z-index:5;background:#fff;border:2px solid var(--lime);padding:10px 12px;margin:14px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:20px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
+.sl-prog{flex:1 1 100%;height:10px;border:2px solid var(--lime);background:#fff}
+.sl-prog i{display:block;height:100%;width:0;background:var(--lime);transition:width .25s}
 .sl-grid{display:grid;gap:22px}
 .sl-h{margin:0 0 8px;font:22px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
 .sl-alb{border:2px solid #777;margin-bottom:8px;background:#f3f3f3}
@@ -267,7 +269,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
     <section class="pane" id="p-setlist" role="tabpanel" aria-labelledby="t-setlist" hidden>
       <h1>Mi setlist ideal</h1>
       <p>Elige las canciones que quieres escuchar en vivo.</p>
-      <div class="sl-bar"><span id="sl-tot">0:00 de 1:45:00</span><span id="sl-n" aria-live="polite">0 canciones</span></div>
+      <div class="sl-bar"><span id="sl-n" aria-live="polite">0 de 30 canciones</span><span class="sl-prog" aria-hidden="true"><i id="sl-fill"></i></span></div>
       <div class="sl-grid">
         <div><h2 class="sl-h" id="sl-hl">Mi lista</h2><ol class="sl-l" id="sl-lista" aria-labelledby="sl-hl"></ol>
           <p class="sl-vacio" id="sl-vacio">Aún no eliges ninguna.</p>
@@ -344,25 +346,24 @@ document.addEventListener('pointerdown',function(e){ var b=e.target.closest('.bt
 window.addEventListener('hashchange',function(){ if(location.hash.length>1) ir(location.hash.slice(1)); });
 
 /* setlist */
-var CATALOGO=@@CANCIONES@@, CAP=105*60, SLK='socix-setlist', SL=null;
+var CATALOGO=@@CANCIONES@@, MAXC=30, SLK='socix-setlist', SL=null;
 function fm(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x; }
 var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; }); });
 function setlist(){ if(SL) return; SL={lista:[]};
-  try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }); }catch(e){}
+  try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }).slice(0,MAXC); }catch(e){}
   $('#sl-copiar').addEventListener('click',slCopia);
   $('#sl-borrar').addEventListener('click',function(){ if(SL.lista.length&&confirm('¿Vaciar tu setlist?')){ SL.lista=[]; slGuarda(); slPinta(); } });
   slPinta(); }
 function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} }
-function slTotal(){ var t=0; SL.lista.forEach(function(i){ t+=SLI[i].s; }); return t; }
-function slCat(){ var ab={}, h='', tot=slTotal(); $$('#sl-cat details').forEach(function(d){ ab[d.dataset.id]=d.open; });
+function slCat(){ var ab={}, h='', lleno=SL.lista.length>=MAXC; $$('#sl-cat details').forEach(function(d){ ab[d.dataset.id]=d.open; });
   CATALOGO.forEach(function(a){ var en=a.c.filter(function(c){ return SL.lista.indexOf(c.id)>=0; }).length;
     h+='<details class="sl-alb" data-id="'+a.id+'"'+(ab[a.id]?' open':'')+'><summary>'+a.a+(a.y?' · '+a.y:'')+'<span class="n">'+(en?en+' / ':'')+a.c.length+'</span></summary><ul class="sl-c">';
-    a.c.forEach(function(c){ var ya=SL.lista.indexOf(c.id)>=0, no=!ya&&tot+c.s>CAP;
-      h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':no?'No cabe en 1 h 45: ':'Agregar ')+c.t+'"'+(ya||no?' disabled':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
+    a.c.forEach(function(c){ var ya=SL.lista.indexOf(c.id)>=0, no=!ya&&lleno;
+      h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':no?'Tu lista ya tiene 30 canciones: ':'Agregar ')+c.t+'"'+(ya||no?' disabled':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
     h+='</ul></details>'; });
   $('#sl-cat').innerHTML=h; }
-function slPinta(){ var tot=slTotal(), n=SL.lista.length;
-  $('#sl-tot').textContent=fm(tot)+' de '+fm(CAP); $('#sl-n').textContent=n+(n===1?' canción':' canciones');
+function slPinta(){ var n=SL.lista.length;
+  $('#sl-n').textContent=n+' de '+MAXC+' canciones'; $('#sl-fill').style.width=(n/MAXC*100)+'%';
   var h=''; SL.lista.forEach(function(id,i){ var c=SLI[id];
     h+='<li><span class="sl-nom">'+c.t+'</span>'
      +'<button type="button" class="sl-b" data-mv="-1" data-i="'+i+'" aria-label="Subir '+c.t+'"'+(i===0?' disabled':'')+'>\u2191</button>'
@@ -373,7 +374,7 @@ function slCopia(){ if(!SL.lista.length) return; var tx='Mi setlist ideal de Jir
   var ok=function(){ $('#sl-msj').textContent='Copiado.'; };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok,function(){ $('#sl-msj').textContent='No se pudo copiar.'; }); else { var t=document.createElement('textarea'); t.value=tx; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){} t.remove(); } }
 document.addEventListener('click',function(e){ if(!SL) return; var b=e.target.closest('button'); if(!b) return;
-  if(b.dataset.add&&!b.disabled){ var c=SLI[b.dataset.add]; if(slTotal()+c.s>CAP) return; SL.lista.push(c.id); slGuarda(); slPinta(); }
+  if(b.dataset.add&&!b.disabled){ var c=SLI[b.dataset.add]; if(SL.lista.length>=MAXC) return; SL.lista.push(c.id); slGuarda(); slPinta(); }
   else if(b.dataset.mv){ var i=+b.dataset.i, j=i+ +b.dataset.mv; if(j<0||j>=SL.lista.length) return; var x=SL.lista[i]; SL.lista[i]=SL.lista[j]; SL.lista[j]=x; slGuarda(); slPinta(); var nb=$$('#sl-lista [data-mv="'+b.dataset.mv+'"]')[j]; if(nb&&!nb.disabled) nb.focus(); else { nb=$$('#sl-lista [data-i="'+j+'"]:not(:disabled)')[0]; if(nb) nb.focus(); } }
   else if(b.dataset.del!==undefined){ SL.lista.splice(+b.dataset.del,1); slGuarda(); slPinta(); } });
 
