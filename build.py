@@ -1,10 +1,10 @@
 import json
 t=open('plantilla.html',encoding='utf-8').read()
 años=''.join('<option>%d</option>'%a for a in range(2026,1994,-1))
-f=[('verde','Fondo gris','Fondo de pantalla gris: Proxy y el nombre de la banda'),
+f=[('verde','Fondo verde','Fondo de pantalla verde: Proxy y el nombre de la banda'),
    ('oscuro','Fondo oscuro','Fondo de pantalla oscuro: Proxy y el nombre de la banda'),
    ('claro','Fondo claro','Fondo de pantalla claro: Proxy y el nombre de la banda'),
-   ('arte','Arte del disco','Fondo de pantalla con el arte del disco')]
+   ('arte','Arte del disco','Fondo de pantalla con el arte completo del disco')]
 h=''
 for k,n,alt in f:
     h+=('<div class="fondo"><img src="a/fondos/%s-16x9.webp" alt="%s" width="2560" height="1440" loading="lazy"><h2>%s</h2><div class="dl">'

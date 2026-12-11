@@ -130,7 +130,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
 /* fondos */
 .fondos{display:grid;gap:18px;grid-template-columns:1fr}
 .fondo{border:2px solid var(--lime);background:#f3f3f3;padding:10px}
-.fondo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--osc)}
+.fondo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--osc);filter:grayscale(1)}
 .fondo h2{margin:10px 0 4px}
 .fondo .dl{display:flex;gap:10px;flex-wrap:wrap}
 .fondo .dl a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border:2px solid #444;color:var(--lime);text-decoration:none;font:19px 'VT323',monospace}
@@ -290,7 +290,7 @@ input::placeholder{color:#b3b3b3;opacity:1}
 
     <section class="pane" id="p-fondos" role="tabpanel" aria-labelledby="t-fondos" hidden>
       <h1>Fondos de pantalla</h1>
-      <p>Para computador. 16:9 sirve para la mayoría de las pantallas; 16:10 es para MacBook.</p>
+      <p>Para computador. Todas las descargas son en color. 16:9 sirve para la mayoría de las pantallas; 16:10 es para MacBook.</p>
       <div class="fondos">@@FONDOS@@</div>
     </section>
 
