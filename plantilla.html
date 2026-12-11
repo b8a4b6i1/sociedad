@@ -25,7 +25,11 @@ body{margin:0;min-height:100vh;min-height:100dvh;color:var(--txt);font:16px/1.65
  background-color:#dcdcdc;background-image:radial-gradient(60% 45% at 15% 20%,#f5f5f5 0%,transparent 70%),radial-gradient(55% 50% at 85% 15%,#bdbdbd 0%,transparent 70%),radial-gradient(60% 55% at 70% 75%,#ececec 0%,transparent 70%),radial-gradient(55% 55% at 20% 85%,#c9c9c9 0%,transparent 70%),radial-gradient(40% 40% at 50% 50%,#e2e2e2 0%,transparent 75%);
  background-size:140% 140%;background-attachment:fixed;animation:wall 40s ease-in-out infinite alternate}
 @keyframes wall{0%{background-position:0 0}100%{background-position:100% 100%}}
-body::before{content:'';position:fixed;top:34px;left:0;right:0;height:90px;background:url(a/nube.svg) 6% 0/auto 56px no-repeat,url(a/nube.svg) 70% 18px/auto 72px no-repeat;image-rendering:pixelated;pointer-events:none;z-index:0}
+body::before,body::after{content:'';position:fixed;left:0;background:url(a/nube.svg) 0 0/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:0;will-change:transform;animation:nube 95s linear infinite}
+body::before{top:118px;width:112px;height:28px}
+body::after{top:150px;width:80px;height:20px;animation-duration:140s;animation-delay:-60s}
+@keyframes nube{from{transform:translateX(-140px)}to{transform:translateX(100vw)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;transform:translateX(12vw)}}
 button,input,select,textarea,label,summary{touch-action:manipulation}
 a{color:var(--cyan)}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
@@ -51,7 +55,10 @@ main{position:relative;z-index:1;padding:20px 8px 40px}
 .win-bars{flex:1;height:12px;background:repeating-linear-gradient(to bottom,var(--lime) 0 2px,transparent 2px 4px)}
 .win-name{font:18px 'VT323',monospace;color:var(--lime);white-space:nowrap}
 .win-body{display:block}
-.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:34px;z-index:55;background:#fff;border-bottom:3px solid var(--lime);transition:transform .2s}
+.pie{text-align:center;padding:4px 8px 36px;position:relative;z-index:1}
+.pie .btn{width:auto;min-width:0;padding:0 18px;font-size:17px}
+#t-libro{grid-column:span 2}
+.pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:34px;z-index:55;background:#fff;border-bottom:3px solid var(--lime);transition:transform .2s}
 .pasos.oculta{transform:translateY(calc(-100% - 34px))}
 @media(prefers-reduced-motion:reduce){.pasos{transition:none}}
 .pasos::-webkit-scrollbar{display:none}
@@ -156,6 +163,7 @@ html[data-lectura=tdah] .sl-bar{position:static}
  .win-body{min-height:560px}
  .pasos{display:flex;justify-content:center}
  .pasos button{flex:0 1 auto;padding:0 22px;min-height:40px}
+ #t-libro{grid-column:auto}
  .pane{flex:1;padding:26px 28px 22px}
  .carnet{grid-template-columns:minmax(0,1fr) 300px;align-items:start}
  .fondos{grid-template-columns:1fr 1fr}
@@ -175,17 +183,11 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
 </head>
 <body>
 <div id="banner" role="menubar">
-  <div class="mb-menu">
-    <button type="button" class="mb-logo" id="mb-btn" aria-haspopup="true" aria-expanded="false" aria-label="Menú"><img src="a/j-fuego.png" alt="" width="24" height="26"></button>
-    <div class="mb-drop" id="mb-drop" role="menu" hidden>
-      <a role="menuitem" href="https://b8a4b6i1.github.io/proxy-null/" rel="noopener">Ir al sitio del disco</a>
-      <button type="button" role="menuitem" id="mb-bien">Bienvenida</button>
-      <button type="button" role="menuitem" id="mb-lec" aria-pressed="false">Lectura fácil: activar</button>
-    </div>
-  </div>
+  <button type="button" class="mb-logo" id="mb-btn" aria-label="Ir al inicio"><img src="a/j-fuego.png" alt="" width="24" height="26"></button>
   <button type="button" class="mb-tit" id="mb-home" aria-label="Ir a la página principal de la Sociedad">Sociedad de Aprecio a Jirafa Ardiendo</button>
 </div>
 <div class="pasos" role="tablist" aria-label="Secciones de la Sociedad" id="pasos">
+  <button role="tab" id="t-inicio" aria-controls="bien" aria-selected="true" data-p="inicio">Inicio</button>
       <button role="tab" id="t-que-es" aria-controls="p-que-es" aria-selected="true" data-p="que-es">¿Qué es?</button>
       <button role="tab" id="t-carnet" aria-controls="p-carnet" aria-selected="false" data-p="carnet" tabindex="-1">Carnet</button>
       <button role="tab" id="t-setlist" aria-controls="p-setlist" aria-selected="false" data-p="setlist" tabindex="-1">Mi setlist</button>
@@ -222,7 +224,6 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
         <p><span class="art">Art. 5.</span> No existe cuota en dinero para pertenecer a la Sociedad de Aprecio a Jirafa Ardiendo.</p>
         <p class="firma">Firmado:<span class="firma-n">Jirafa Ardiendo</span></p>
       </div>
-      <div class="nav"><button type="button" class="btn" data-ir="carnet">Sacar mi carnet</button></div>
     </section>
 
     <section class="pane" id="p-carnet" role="tabpanel" aria-labelledby="t-carnet" hidden>
@@ -314,37 +315,34 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
   </div>
 </div>
 </main>
+<footer class="pie"><button type="button" class="btn" id="mb-lec" aria-pressed="false">Lectura fácil: activar</button></footer>
 
 <script type="application/json" id="cn-datos">@@DATOS@@</script>
 <script>
 (function(){'use strict';
 var $=function(q){return document.querySelector(q)}, $$=function(q){return [].slice.call(document.querySelectorAll(q))};
 /* menú */
-var mb=$('#mb-btn'), md=$('#mb-drop');
-function menu(ab){ md.hidden=!ab; mb.setAttribute('aria-expanded',ab); }
-mb.addEventListener('click',function(e){ e.stopPropagation(); menu(md.hidden); });
-document.addEventListener('click',function(e){ if(!md.contains(e.target)) menu(false); });
-document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ menu(false); } });
+function menu(){}
 /* lectura fácil */
 var TDAH=false; try{ TDAH=localStorage.getItem('socix-lectura')==='tdah'; }catch(e){}
 function lectura(on){ TDAH=on; if(on) document.documentElement.setAttribute('data-lectura','tdah'); else document.documentElement.removeAttribute('data-lectura');
   var b=$('#mb-lec'); b.setAttribute('aria-pressed',on); b.textContent=on?'Lectura fácil: desactivar':'Lectura fácil: activar'; try{ localStorage.setItem('socix-lectura',on?'tdah':'normal'); }catch(e){} }
 $('#mb-lec').addEventListener('click',function(){ lectura(!TDAH); menu(false); });
 lectura(TDAH);
-function marcaInicio(){ ORDEN.forEach(function(k,i){ var t=$('#t-'+k); t.setAttribute('aria-selected','false'); t.tabIndex=i?-1:0; }); }
+function marcaInicio(){ ORDEN.forEach(function(k){ var t=$('#t-'+k); t.setAttribute('aria-selected','false'); t.tabIndex=-1; }); var i=$('#t-inicio'); i.setAttribute('aria-selected','true'); i.tabIndex=0; }
 function aInicio(){ marcaInicio(); menu(false); $('#app').hidden=true; $('#bien').hidden=false; history.replaceState(null,'',location.pathname); window.scrollTo(0,0); }
-$('#mb-bien').addEventListener('click',aInicio);
+$('#mb-btn').addEventListener('click',aInicio);
 $('#mb-home').addEventListener('click',aInicio);
 /* pasos */
 var ORDEN=['que-es','carnet','setlist','libro','fondos','votaciones'], hecho={};
-function ir(p,foco){ if(ORDEN.indexOf(p)<0) p='que-es'; $('#bien').hidden=true; $('#app').hidden=false;
+function ir(p,foco){ if(ORDEN.indexOf(p)<0) p='que-es'; $('#bien').hidden=true; $('#app').hidden=false; var ti=$('#t-inicio'); ti.setAttribute('aria-selected','false'); ti.tabIndex=-1;
   ORDEN.forEach(function(k){ var t=$('#t-'+k), s=$('#p-'+k), on=k===p; t.setAttribute('aria-selected',on); t.tabIndex=on?0:-1; s.hidden=!on; if(on){ s.classList.remove('in'); void s.offsetWidth; s.classList.add('in'); } });
   if(location.hash!=='#'+p) history.replaceState(null,'','#'+p);
   if(p==='carnet') carnet(); if(p==='libro') libro(); if(p==='setlist') setlist();
   var t=$('#t-'+p); mostrarNav();
   window.scrollTo(0,0); if(foco) t.focus(); }
-$$('#pasos button').forEach(function(b){ b.addEventListener('click',function(){ ir(b.dataset.p); });
-  b.addEventListener('keydown',function(e){ var i=ORDEN.indexOf(b.dataset.p), d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0; if(d){ e.preventDefault(); ir(ORDEN[(i+d+ORDEN.length)%ORDEN.length],true); } }); });
+$$('#pasos button').forEach(function(b){ b.addEventListener('click',function(){ if(b.dataset.p==='inicio') aInicio(); else ir(b.dataset.p); });
+  b.addEventListener('keydown',function(e){ var T=['inicio'].concat(ORDEN), i=T.indexOf(b.dataset.p), d=e.key==='ArrowRight'||e.key==='ArrowDown'?1:e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:0; if(d){ e.preventDefault(); var n=T[(i+d+T.length)%T.length]; if(n==='inicio'){ aInicio(); $('#t-inicio').focus(); } else ir(n,true); } }); });
 document.addEventListener('click',function(e){ var a=e.target.closest('[data-ir]'); if(a){ e.preventDefault(); if(a.classList.contains('btn')){ a.classList.add('pres'); setTimeout(function(){ a.classList.remove('pres'); ir(a.dataset.ir); },300); } else ir(a.dataset.ir); } });
 document.addEventListener('pointerdown',function(e){ var b=e.target.closest('.btn'); if(b&&!b.disabled){ b.classList.add('pres'); setTimeout(function(){ b.classList.remove('pres'); },350); } },{passive:true});
 window.addEventListener('hashchange',function(){ if(location.hash.length>1) ir(location.hash.slice(1)); });
