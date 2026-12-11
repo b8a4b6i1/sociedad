@@ -243,7 +243,7 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
           <label class="cn-l" for="cn-cancion">canción favorita de Jirafa Ardiendo</label>
           <input id="cn-cancion" type="text" maxlength="60" list="cn-canciones" autocomplete="off">
           <datalist id="cn-canciones"><option value="Sedar"><option value="Luminoso sendero"><option value="Fortuna"><option value="El camino queda atrás"><option value="Boca Mano Pie"><option value="Río brutal"><option value="Presente"><option value="Sobre el color de la luz"><option value="Delicada"><option value="Doce"><option value="Positivo, austero y enfocado, sobre todo en las mañanas / cuando los árboles hablan yo me callo"></datalist>
-          <label class="cn-l" for="cn-rango">rango</label>
+          <label class="cn-l" for="cn-rango">título</label>
           <select id="cn-rango"><option value="">al azar</option></select>
           <details class="cn-sel" id="cn-sel"><summary class="cn-l" id="cn-elige"><canvas id="cn-av-mini" width="64" height="64" aria-hidden="true"></canvas><span>avatar: <b id="cn-av-n"></b></span><span class="cn-cambia">[ cambiar ]</span></summary><div class="cn-grupos"></div></details>
         </div>
@@ -417,7 +417,7 @@ function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   cx.fillStyle=v('--cm'); cx.font='700 50px JB'; cen('soci+ n.º '+cnCodigo(),1200);
   cx.fillStyle=v('--tx'); cx.font='400 36px JB';
   var rg=$('#cn-rango').value||RANGOS[h%RANGOS.length], de=$('#cn-desde').value, ci=$('#cn-ciudad').value.trim(), ca=$('#cn-cancion').value.trim();
-  var ls=['rango: '+rg, de?'escucha desde '+de:'soci+ desde '+new Date().getFullYear()]; if(ci) ls.push(ci); if(ca) ls.push('canción favorita: '+ca);
+  var ls=['título: '+rg, de?'escucha desde '+de:'soci+ desde '+new Date().getFullYear()]; if(ci) ls.push(ci); if(ca) ls.push('canción favorita: '+ca);
   ls.forEach(function(t,i){ var f=36; cx.font='400 '+f+'px JB'; while(cx.measureText(t).width>940&&f>22){ f-=2; cx.font='400 '+f+'px JB'; } cen(t,1290+i*52); });
   cx.fillStyle=v('--px'); for(var k=0;k<40;k++){ if((h>>(k%30))&1||k%5===0) cx.fillRect(180+k*18,1540,(k%3?7:12),110); }
   cx.fillStyle=v('--cm'); cx.font='400 30px JB'; cen('ultima-version-del-mundo',1720);
