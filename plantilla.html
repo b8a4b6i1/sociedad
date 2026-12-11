@@ -166,6 +166,11 @@ input::placeholder{color:#b3b3b3;opacity:1}
 .sl-vacio{color:var(--dim);margin:0}
 .sl-acc{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .sl-acc .btn{min-height:48px;font-size:20px}
+.sl-env{margin-top:22px;border-top:2px dashed var(--lime);padding-top:16px;display:grid;gap:10px}
+.sl-env label{font:24px 'VT323',monospace;color:var(--lime)}
+.sl-env input{font:20px 'VT323',monospace;min-height:48px;padding:8px 12px;border:2px solid var(--lime);border-radius:8px;background:#fff;color:#000;width:100%;box-sizing:border-box}
+.sl-env .btn{min-height:48px;font-size:20px;justify-self:start}
+
 @media(min-width:1000px){.sl-grid{grid-template-columns:1fr 1fr;align-items:start}.sl-izq{order:-1}}
 .bien{max-width:560px;margin-top:6vh}
 .bien-c{padding:22px 20px 24px;text-align:center}
@@ -273,7 +278,11 @@ input::placeholder{color:#b3b3b3;opacity:1}
       <div class="sl-grid">
         <div><h2 class="sl-h" id="sl-hl">Mi lista</h2><ol class="sl-l" id="sl-lista" aria-labelledby="sl-hl"></ol>
           <p class="sl-vacio" id="sl-vacio">Aún no eliges ninguna.</p>
-          <div class="sl-acc"><button type="button" class="btn" id="sl-copiar">Copiar</button><button type="button" class="btn sec" id="sl-borrar">Vaciar</button></div>
+          <div class="sl-acc"><button type="button" class="btn" id="sl-compartir">Compartir</button><button type="button" class="btn" id="sl-img">Descargar como imagen</button><button type="button" class="btn sec" id="sl-copiar">Copiar</button><button type="button" class="btn sec" id="sl-borrar">Vaciar</button></div>
+          <form class="sl-env" id="sl-env" novalidate><label for="sl-correo">Enviar a Jirafa Ardiendo</label>
+            <p class="dim" id="sl-env-a">Solo soci+s con credencial. Escribe el correo con el que sacaste la tuya. Si envías otra lista, reemplaza la anterior.</p>
+            <input id="sl-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-env-a" placeholder="tu@correo.cl">
+            <button type="submit" class="btn" id="sl-enviar">Enviar mi lista</button></form>
           <p class="dim" id="sl-msj" aria-live="polite"></p>
         </div>
         <div class="sl-izq"><h2 class="sl-h">Canciones</h2><div id="sl-cat"></div></div>
@@ -351,7 +360,7 @@ function fm(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; retur
 var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; }); });
 function setlist(){ if(SL) return; SL={lista:[]};
   try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }).slice(0,MAXC); }catch(e){}
-  $('#sl-copiar').addEventListener('click',slCopia);
+  $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-env').addEventListener('submit',slEnviar);
   $('#sl-borrar').addEventListener('click',function(){ if(SL.lista.length&&confirm('¿Vaciar tu setlist?')){ SL.lista=[]; slGuarda(); slPinta(); } });
   slPinta(); }
 function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} }
@@ -373,6 +382,31 @@ function slPinta(){ var n=SL.lista.length;
 function slCopia(){ if(!SL.lista.length) return; var tx='Mi setlist ideal de Jirafa Ardiendo\n'+SL.lista.map(function(i,k){ return (k+1)+'. '+SLI[i].t; }).join('\n');
   var ok=function(){ $('#sl-msj').textContent='Copiado.'; };
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok,function(){ $('#sl-msj').textContent='No se pudo copiar.'; }); else { var t=document.createElement('textarea'); t.value=tx; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); ok(); }catch(e){} t.remove(); } }
+function slTexto(){ return 'Mi setlist ideal de Jirafa Ardiendo\n'+SL.lista.map(function(i,k){ return (k+1)+'. '+SLI[i].t; }).join('\n'); }
+function slCompartir(){ if(!SL.lista.length){ $('#sl-msj').textContent='Elige al menos una canción.'; return; }
+  if(navigator.share){ navigator.share({title:'Mi setlist ideal de Jirafa Ardiendo',text:slTexto()}).catch(function(e){ if(e&&e.name!=='AbortError') slCopia(); }); } else slCopia(); }
+function slImagen(){ if(!SL.lista.length){ $('#sl-msj').textContent='Elige al menos una canción.'; return; }
+  var fs0=(document.fonts&&document.fonts.load)?Promise.all(['700 46px JB','400 36px JB','130px "Jacquard 12"'].map(function(f){ return document.fonts.load(f); })):Promise.resolve(); fs0.catch(function(){}).then(slImg2); }
+function slImg2(){ var cv=document.createElement('canvas'); cv.width=1080; cv.height=1920; var cx=cv.getContext('2d'), W=1080, H=1920, n=SL.lista.length;
+  var cen=function(t,y){ cx.fillText(t,(W-cx.measureText(t).width)/2,y); };
+  cx.fillStyle=CNC['--bg']; cx.fillRect(0,0,W,H);
+  cx.strokeStyle=CNC['--px']; cx.lineWidth=6; cx.setLineDash([18,14]); cx.strokeRect(40,40,W-80,H-80); cx.setLineDash([]);
+  cx.textBaseline='top'; cx.fillStyle=CNC['--px']; cx.font='700 46px JB'; cen('SOCIEDAD DE APRECIO',110); cen('A JIRAFA ARDIENDO',168);
+  cx.fillStyle=CNC['--cm']; cx.font='130px "Jacquard 12"'; cen('mi setlist ideal',250);
+  var y0=440, y1=1740, lh=Math.min(64,(y1-y0)/n), fs=Math.max(22,Math.floor(lh*.66)), x=110, ancho=W-2*x;
+  SL.lista.forEach(function(id,i){ var t=SLI[id].t, f=fs, num=(i+1)+'.'; cx.font='700 '+f+'px JB'; var wn=cx.measureText('00. ').width;
+    cx.font='400 '+f+'px JB'; while(cx.measureText(t).width>ancho-wn&&f>14){ f-=1; cx.font='400 '+f+'px JB'; }
+    var y=y0+i*lh+(lh-f)/2; cx.fillStyle=CNC['--cm']; cx.font='700 '+fs+'px JB'; cx.fillText(num,x,y); cx.fillStyle=CNC['--tx']; cx.font='400 '+f+'px JB'; cx.fillText(t,x+wn,y); });
+  cx.fillStyle=CNC['--px']; cx.font='400 30px JB'; cen(n+' de '+MAXC+' canciones',1790); cx.fillStyle=CNC['--cm']; cen('ultima-version-del-mundo',1840);
+  var a=document.createElement('a'); a.download='setlist-jirafa-ardiendo.png'; a.href=cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); $('#sl-msj').textContent='Imagen descargada.'; }
+function slEnviar(e){ e.preventDefault(); var m=$('#sl-msj'), c=$('#sl-correo').value.trim().toLowerCase(), b=$('#sl-enviar');
+  if(!SL.lista.length){ m.textContent='Elige al menos una canción.'; return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ m.textContent='Revisa tu correo, parece incompleto.'; $('#sl-correo').focus(); return; }
+  b.disabled=true; m.textContent='Enviando…';
+  rpc('enviar_setlist',{p_correo:c,p_ids:SL.lista.slice(),p_titulos:SL.lista.map(function(i){ return SLI[i].t; })})
+    .then(function(n){ m.textContent='Listo, '+n+'. Tu lista llegó a Jirafa Ardiendo. Si envías otra, reemplaza esta.'; })
+    .catch(function(er){ if(String(er).indexOf('no-socix')>=0){ m.innerHTML='Ese correo no tiene credencial. <a href="#carnet" data-ir="carnet">Saca tu credencial</a> y vuelve a enviar.'; } else m.textContent='No pudimos enviar tu lista ahora. Inténtalo más tarde.'; })
+    .then(function(){ b.disabled=false; }); }
 document.addEventListener('click',function(e){ if(!SL) return; var b=e.target.closest('button'); if(!b) return;
   if(b.dataset.add&&!b.disabled){ var c=SLI[b.dataset.add]; if(SL.lista.length>=MAXC) return; SL.lista.push(c.id); slGuarda(); slPinta(); }
   else if(b.dataset.mv){ var i=+b.dataset.i, j=i+ +b.dataset.mv; if(j<0||j>=SL.lista.length) return; var x=SL.lista[i]; SL.lista[i]=SL.lista[j]; SL.lista[j]=x; slGuarda(); slPinta(); var nb=$$('#sl-lista [data-mv="'+b.dataset.mv+'"]')[j]; if(nb&&!nb.disabled) nb.focus(); else { nb=$$('#sl-lista [data-i="'+j+'"]:not(:disabled)')[0]; if(nb) nb.focus(); } }
