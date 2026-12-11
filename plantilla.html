@@ -25,11 +25,11 @@ body{margin:0;min-height:100vh;min-height:100dvh;color:var(--txt);font:16px/1.65
  background-color:#dcdcdc;background-image:radial-gradient(60% 45% at 15% 20%,#f5f5f5 0%,transparent 70%),radial-gradient(55% 50% at 85% 15%,#bdbdbd 0%,transparent 70%),radial-gradient(60% 55% at 70% 75%,#ececec 0%,transparent 70%),radial-gradient(55% 55% at 20% 85%,#c9c9c9 0%,transparent 70%),radial-gradient(40% 40% at 50% 50%,#e2e2e2 0%,transparent 75%);
  background-size:140% 140%;background-attachment:fixed;animation:wall 40s ease-in-out infinite alternate}
 @keyframes wall{0%{background-position:0 0}100%{background-position:100% 100%}}
-body::before,body::after{content:'';position:fixed;left:0;background:url(a/nube.svg) 0 0/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none;z-index:0;will-change:transform;animation:nube 95s linear infinite}
-body::before{top:118px;width:112px;height:28px}
-body::after{top:150px;width:80px;height:20px;animation-duration:140s;animation-delay:-60s}
-@keyframes nube{from{transform:translateX(-140px)}to{transform:translateX(100vw)}}
-@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;transform:translateX(12vw)}}
+body::before,body::after{content:'';position:fixed;left:0;width:200vw;height:60px;image-rendering:pixelated;pointer-events:none;z-index:0;will-change:transform;animation:nube 80s linear -40s infinite}
+body::before{top:112px;background:url(a/nube.svg) 2vw 6px/auto 22px no-repeat,url(a/nube.svg) 22vw 30px/auto 16px no-repeat,url(a/nube.svg) 41vw 0px/auto 20px no-repeat,url(a/nube.svg) 63vw 24px/auto 14px no-repeat,url(a/nube.svg) 80vw 10px/auto 24px no-repeat,url(a/nube.svg) 101vw 34px/auto 16px no-repeat,url(a/nube.svg) 121vw 2px/auto 20px no-repeat,url(a/nube.svg) 142vw 26px/auto 14px no-repeat,url(a/nube.svg) 160vw 12px/auto 22px no-repeat,url(a/nube.svg) 181vw 32px/auto 18px no-repeat}
+body::after{bottom:14px;background:url(a/nube.svg) 10vw 30px/auto 16px no-repeat,url(a/nube.svg) 31vw 4px/auto 22px no-repeat,url(a/nube.svg) 52vw 22px/auto 14px no-repeat,url(a/nube.svg) 70vw 36px/auto 20px no-repeat,url(a/nube.svg) 92vw 8px/auto 24px no-repeat,url(a/nube.svg) 111vw 26px/auto 16px no-repeat,url(a/nube.svg) 133vw 0px/auto 22px no-repeat,url(a/nube.svg) 152vw 34px/auto 14px no-repeat,url(a/nube.svg) 173vw 14px/auto 18px no-repeat,url(a/nube.svg) 192vw 28px/auto 20px no-repeat;animation-duration:120s;animation-delay:-50s}
+@keyframes nube{from{transform:translateX(-200vw)}to{transform:translateX(100vw)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;transform:none}}
 button,input,select,textarea,label,summary{touch-action:manipulation}
 a{color:var(--cyan)}
 :focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
