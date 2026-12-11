@@ -299,7 +299,7 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
     <section class="pane" id="p-setlist" role="tabpanel" aria-labelledby="t-setlist" hidden>
       <h1>Mi setlist ideal</h1>
       <p>Elige las canciones que quieres escuchar en vivo.</p>
-      <div class="sl-bar"><span id="sl-n" aria-live="polite">0 de 30 canciones</span><span class="sl-prog" aria-hidden="true"><i id="sl-fill"></i></span></div>
+      <div class="sl-bar"><span id="sl-n" aria-live="polite">0 de 25 canciones</span><span class="sl-prog" aria-hidden="true"><i id="sl-fill"></i></span></div>
       <p class="sl-vacio" id="sl-vacio">Tu lista está vacía. Abre un disco y toca + para agregar canciones.</p>
       <div id="sl-paso2" class="sl-p2" hidden><button type="button" class="lnk" id="sl-volver">&larr; Seguir eligiendo</button></div>
       <div class="sl-grid">
@@ -387,7 +387,7 @@ document.addEventListener('pointerdown',function(e){ var b=e.target.closest('.bt
 window.addEventListener('hashchange',function(){ if(location.hash.length>1) ir(location.hash.slice(1)); });
 
 /* setlist */
-var CATALOGO=@@CANCIONES@@, MAXC=30, SLK='socix-setlist', SL=null;
+var CATALOGO=@@CANCIONES@@, MAXC=25, SLK='socix-setlist', SL=null;
 function fm(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x; }
 var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; }); });
 function setlist(){ if(SL) return; SL={lista:[]};
@@ -400,7 +400,7 @@ function slCat(){ var ab={}, h='', lleno=SL.lista.length>=MAXC; $$('#sl-cat deta
   CATALOGO.forEach(function(a){ var en=a.c.filter(function(c){ return SL.lista.indexOf(c.id)>=0; }).length;
     h+='<details class="sl-alb" data-id="'+a.id+'"'+(ab[a.id]?' open':'')+'><summary>'+a.a+(a.y?' · '+a.y:'')+'<span class="n">'+(en?en+' / ':'')+a.c.length+'</span></summary><ul class="sl-c">';
     a.c.forEach(function(c){ var ya=SL.lista.indexOf(c.id)>=0, no=!ya&&lleno;
-      h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':no?'Tu lista ya tiene 30 canciones: ':'Agregar ')+c.t+'"'+(ya||no?' disabled':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
+      h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':no?'Tu lista ya tiene 25 canciones: ':'Agregar ')+c.t+'"'+(ya||no?' disabled':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
     h+='</ul></details>'; });
   $('#sl-cat').innerHTML=h; }
 var paso=1;
