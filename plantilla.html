@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sociedad de Aprecio a Jirafa Ardiendo</title>
-<meta name="description" content="Saca tu carnet de soci+ de la Sociedad de Aprecio a Jirafa Ardiendo.">
+<meta name="description" content="Saca tu credencial de soci+ de la Sociedad de Aprecio a Jirafa Ardiendo.">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
@@ -189,7 +189,7 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
 <div class="pasos" role="tablist" aria-label="Secciones de la Sociedad" id="pasos">
   <button role="tab" id="t-inicio" aria-controls="bien" aria-selected="true" data-p="inicio">Inicio</button>
       <button role="tab" id="t-que-es" aria-controls="p-que-es" aria-selected="true" data-p="que-es">¿Qué es?</button>
-      <button role="tab" id="t-carnet" aria-controls="p-carnet" aria-selected="false" data-p="carnet" tabindex="-1">Carnet</button>
+      <button role="tab" id="t-carnet" aria-controls="p-carnet" aria-selected="false" data-p="carnet" tabindex="-1">Credencial</button>
       <button role="tab" id="t-setlist" aria-controls="p-setlist" aria-selected="false" data-p="setlist" tabindex="-1">Mi setlist</button>
       <button role="tab" id="t-libro" aria-controls="p-libro" aria-selected="false" data-p="libro" tabindex="-1">Libro de visitas</button>
       <button role="tab" id="t-fondos" aria-controls="p-fondos" aria-selected="false" data-p="fondos" tabindex="-1">Fondos</button>
@@ -202,7 +202,7 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
   <div class="bien-c">
     <img src="a/proxy.webp" alt="" width="711" height="900" class="bien-px">
     <h1 id="bien-t">Sociedad de Aprecio<br>a Jirafa Ardiendo</h1>
-    <div class="nav c bien-bt"><button type="button" class="btn" data-ir="que-es">Conoce a la Sociedad</button><button type="button" class="btn" data-ir="carnet">Saca tu carnet de soci+</button></div>
+    <div class="nav c bien-bt"><button type="button" class="btn" data-ir="que-es">Conoce a la Sociedad</button><button type="button" class="btn" data-ir="carnet">Saca tu credencial de soci+</button></div>
   </div>
 </div>
 <div class="win" id="app" hidden>
@@ -219,7 +219,7 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
         <h2>Acta fundacional</h2>
         <p><span class="art">Art. 1.</span> La Sociedad nace para reunir a quienes viven la música de Jirafa Ardiendo y celebrar, en comunidad, ese vínculo con la banda.</p>
         <p><span class="art">Art. 2.</span> Es soci+ toda persona que gusta de la música y el universo de Jirafa Ardiendo. No exigimos talento musical, haber ido a un show, ni saberse de memoria todas las canciones de la banda.</p>
-        <p><span class="art">Art. 3.</span> Cada soci+ puede registrarse a través de un carnet. De este modo recibirá un código identificador único que lo acredita como seguidor de la banda y un título ficticio. El título se elige y no confiere autoridad sobre nadie. Tu correo no se comparte con nadie.</p>
+        <p><span class="art">Art. 3.</span> Cada soci+ puede registrarse a través de una credencial. De este modo recibirá un código identificador único que lo acredita como seguidor de la banda y un título ficticio. El título se elige y no confiere autoridad sobre nadie. Tu correo no se comparte con nadie.</p>
         <p><span class="art">Art. 4.</span> La Sociedad de Aprecio a Jirafa Ardiendo ofrece noticias, anuncios de shows, un libro de visitas, votaciones para armar los shows y fondos de pantalla coleccionables.</p>
         <p><span class="art">Art. 5.</span> No existe cuota en dinero para pertenecer a la Sociedad de Aprecio a Jirafa Ardiendo.</p>
         <p class="firma">Firmado:<span class="firma-n">Jirafa Ardiendo</span></p>
@@ -227,9 +227,8 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
     </section>
 
     <section class="pane" id="p-carnet" role="tabpanel" aria-labelledby="t-carnet" hidden>
-      <p class="kick">Carnet</p>
-      <h1>Carnet de soci+</h1>
-      <p>Escribe tu nombre, elige quién eres y descarga tu carnet.</p>
+      <h1>Credencial de soci+</h1>
+      <p>Escribe tu nombre, elige quién eres y descarga tu credencial.</p>
       <div class="carnet">
         <div>
           <label class="cn-l" for="cn-nombre">nombre o apodo <span class="ob" aria-hidden="true">*</span></label>
@@ -251,7 +250,7 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
           <details class="cn-sel" id="cn-sel"><summary class="cn-l" id="cn-elige"><canvas id="cn-av-mini" width="64" height="64" aria-hidden="true"></canvas><span>avatar: <b id="cn-av-n"></b></span><span class="cn-cambia">[ cambiar ]</span></summary><div class="cn-grupos"></div></details>
         </div>
         <div class="vista">
-          <canvas id="cn-lienzo" width="1080" height="1920" role="img" aria-label="Vista previa del carnet"></canvas>
+          <canvas id="cn-lienzo" width="1080" height="1920" role="img" aria-label="Vista previa de la credencial"></canvas>
           <button type="button" class="btn" id="cn-bajar">Pedir mi número y descargar</button>
           <p id="cn-estado" aria-live="polite"></p>
           <p class="cn-ley">* = obligatorio</p>
@@ -289,7 +288,7 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
         <p class="cn-err" id="lv-err-msj" hidden></p>
         <button type="submit" class="btn" id="lv-enviar">Enviar</button>
         <p id="lv-estado" aria-live="polite"></p>
-        <p class="cn-ley">* = obligatorio · ¿aún no eres soci+? <a href="#carnet" data-ir="carnet">saca tu carnet de soci+</a></p>
+        <p class="cn-ley">* = obligatorio · ¿aún no eres soci+? <a href="#carnet" data-ir="carnet">saca tu credencial de soci+</a></p>
       </form>
     </section>
 
@@ -303,10 +302,10 @@ html[data-lectura=tdah] .acta p,html[data-lectura=tdah] .acta h2{margin-bottom:1
     <section class="pane" id="p-votaciones" role="tabpanel" aria-labelledby="t-votaciones" hidden>
       <p class="kick">Votaciones</p>
       <h1>Votaciones de la Sociedad</h1>
-      <p>La Sociedad va a votar cosas. Preguntas con opciones cerradas, una por soci+, con tu número de carnet.</p>
+      <p>La Sociedad va a votar cosas. Preguntas con opciones cerradas, una por soci+, con tu número de credencial.</p>
       <div class="prox">
         <p class="mag">Todavía no hay votaciones abiertas.</p>
-        <p>Cuando se abra la primera aparecerá aquí, y avisaremos por correo a quienes tengan carnet.</p>
+        <p>Cuando se abra la primera aparecerá aquí, y avisaremos por correo a quienes tengan credencial.</p>
       </div>
     </section>
 
@@ -403,7 +402,7 @@ function cnValida(){ var n=$('#cn-nombre').value.trim(), c=$('#cn-correo').value
 function rpc(fn,datos){ var h={'apikey':SUPA.key,'Content-Type':'application/json'}; if(SUPA.key.indexOf('sb_')!==0) h.Authorization='Bearer '+SUPA.key;
   return fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(datos||{})}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw (j&&j.message)||r.status; return j; }); }); }
 function cnPedir(){ return rpc('pedir_numero',{p_correo:$('#cn-correo').value.trim(),p_nombre:$('#cn-nombre').value.trim(),p_ciudad:$('#cn-ciudad').value.trim()||null,p_cancion:$('#cn-cancion').value.trim()||null,p_desde:$('#cn-desde').value?+$('#cn-desde').value:null}); }
-function cnBajar(){ var a=document.createElement('a'); a.download='carnet-sociedad-jirafa-ardiendo.png'; a.href=$('#cn-lienzo').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
+function cnBajar(){ var a=document.createElement('a'); a.download='credencial-sociedad-jirafa-ardiendo.png'; a.href=$('#cn-lienzo').toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); }
 function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   var cv=$('#cn-lienzo'), cx=cv.getContext('2d'), v=function(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
   var W=1080, H=1920, nom=($('#cn-nombre').value||'').trim(), a=CN[cnSel], h=cnNum((nom||'anónimo')+a.n.replace(/\+/g,'x')), cen=function(t,y){ cx.fillText(t,(W-cx.measureText(t).width)/2,y); };
@@ -439,7 +438,7 @@ function carnet(){
     $('#cn-bajar').addEventListener('click',function(){
       if(!cnValida()) return; var est=$('#cn-estado'), b=this; b.disabled=true; est.textContent='pidiendo tu número…';
       cnPedir().then(function(num){ cnNumero=num; try{ localStorage.setItem('uvdm-socix',num); }catch(e){} cnPinta(); est.textContent='eres '+num+'. bienvenid+ a la Sociedad.'; cnBajar(); })
-        .catch(function(){ cnPinta(); est.textContent='no pudimos asignar tu número ahora. te dejamos el carnet sin número; inténtalo más tarde.'; cnBajar(); })
+        .catch(function(){ cnPinta(); est.textContent='no pudimos asignar tu número ahora. te dejamos la credencial sin número; inténtalo más tarde.'; cnBajar(); })
         .then(function(){ b.disabled=false; });
     });
     if(document.fonts&&document.fonts.load) Promise.all(['700 46px JB','400 36px JB','130px "Jacquard 12"','600 130px "Grenze Gotisch"'].map(function(f){ return document.fonts.load(f); })).then(function(){ cnPinta(); });
@@ -464,7 +463,7 @@ function libro(){ lvCarga(); if(lvListo) return; lvListo=true;
     if(!ok){ (bc?msj:$('#lv-correo')).focus(); return; }
     var est=$('#lv-estado'), b=$('#lv-enviar'); b.disabled=true; est.textContent='enviando…';
     rpc('dejar_mensaje',{p_correo:c,p_mensaje:m}).then(function(n){ est.textContent='gracias, '+n+'. tu mensaje aparecerá cuando lo leamos.'; msj.value=''; cu.textContent='0/280'; })
-      .catch(function(x){ est.innerHTML=''; if(x==='no-socix'){ est.append('ese correo no es de ningún soci+. '); var a=document.createElement('a'); a.href='#carnet'; a.dataset.ir='carnet'; a.textContent='saca tu carnet'; est.append(a); est.append(' y vuelve.'); }
+      .catch(function(x){ est.innerHTML=''; if(x==='no-socix'){ est.append('ese correo no es de ningún soci+. '); var a=document.createElement('a'); a.href='#carnet'; a.dataset.ir='carnet'; a.textContent='saca tu credencial'; est.append(a); est.append(' y vuelve.'); }
         else if(x==='demasiados-pendientes') est.textContent='ya tienes mensajes esperando revisión. vuelve cuando los publiquemos.';
         else est.textContent='no pudimos enviar tu mensaje. inténtalo más tarde.'; })
       .then(function(){ b.disabled=false; });
