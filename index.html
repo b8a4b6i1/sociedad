@@ -112,6 +112,8 @@ p{margin:0 0 12px}
 input,select,textarea{width:100%;min-height:48px;background:#fff;color:#000;border:2px solid var(--lime);border-radius:0;padding:10px 12px;font:16px 'Share Tech Mono',monospace}
 textarea{resize:vertical}
 input::placeholder{color:#767676;opacity:1}
+select.vacio{color:#767676}
+select.vacio option{color:#000}
 [aria-invalid=true]{border-color:var(--mag)}
 .cn-err{margin:4px 0 0;color:#222;font-size:15px}
 .cn-aviso,.cn-ley,.dim{color:var(--dim);font-size:14px;line-height:1.55;margin:6px 0 0}
@@ -282,7 +284,7 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
           <label class="cn-l" for="cn-ciudad">ciudad</label>
           <input id="cn-ciudad" type="text" maxlength="40" autocomplete="address-level2">
           <label class="cn-l" for="cn-desde">escuchas a Jirafa Ardiendo desde</label>
-          <select id="cn-desde"><option value="">—</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option></select>
+          <select id="cn-desde" class="vacio"><option value="">elige un año</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option></select>
           <label class="cn-l" for="cn-cancion">canción favorita de Jirafa Ardiendo</label>
           <input id="cn-cancion" type="text" maxlength="60" autocomplete="off">
           <label class="cn-l" for="cn-rango">título de soci+</label>
@@ -572,7 +574,7 @@ function carnet(){
       b.addEventListener('click',function(){ cnSel=i; $$('.cn-av button').forEach(function(x){ x.setAttribute('aria-checked',+x.dataset.i===i); }); cnPinta(); var d=$('#cn-sel'); d.open=false; d.querySelector('summary').focus(); });
       cajas[cat].appendChild(b); });
     ['#cn-nombre','#cn-ciudad','#cn-cancion','#cn-rango'].forEach(function(q){ $(q).addEventListener('input',cnPinta); });
-    ['#cn-desde'].forEach(function(q){ $(q).addEventListener('change',cnPinta); });
+    $('#cn-desde').addEventListener('change',function(){ this.classList.toggle('vacio',!this.value); cnPinta(); });
     $('#cn-bajar').addEventListener('click',function(){
       if(!cnValida()) return; var est=$('#cn-estado'), b=this; b.disabled=true; est.textContent='pidiendo tu número…';
       cnPedir().then(function(num){ cnNumero=num; try{ localStorage.setItem('uvdm-socix',num); var nn=($('#cn-nombre').value||'').trim(); if(nn) localStorage.setItem('socix-perfil',JSON.stringify({num:num,nombre:nn})); }catch(e){} cnPinta(); est.textContent='eres '+num+'. bienvenid+ a la Sociedad.'; cnBajar(); })
