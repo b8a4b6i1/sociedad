@@ -548,6 +548,12 @@ function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   var cv=$('#cn-lienzo'), cx=cv.getContext('2d'), v=function(n){ return CNC[n]; };
   var W=1080, H=1920, nom=($('#cn-nombre').value||'').trim(), a=CN[cnSel], h=cnNum((nom||'anónimo')+a.n.replace(/\+/g,'x')), cen=function(t,y){ cx.fillText(t,(W-cx.measureText(t).width)/2,y); };
   cx.fillStyle=v('--bg'); cx.fillRect(0,0,W,H);
+  /* ventana Mac clásico: marco, barra de título rayada y cajita de cerrar */
+  cx.strokeStyle=v('--px'); cx.lineWidth=6; cx.strokeRect(43,43,W-86,H-86);
+  cx.fillStyle=v('--osc'); cx.fillRect(46,46,W-92,64);
+  cx.fillStyle=v('--px'); for(var yy=54;yy<=102;yy+=12){ cx.fillRect(160,yy,W-160-70,4); }
+  cx.fillRect(46,110,W-92,6);
+  cx.fillStyle=v('--osc'); cx.fillRect(66,58,52,40); cx.strokeStyle=v('--px'); cx.lineWidth=5; cx.strokeRect(68.5,60.5,47,35);
   cx.textBaseline='top'; cx.fillStyle=v('--px'); cx.font='700 46px JB'; cen('SOCIEDAD DE APRECIO',170); cen('A JIRAFA ARDIENDO',228);
   cx.fillStyle=v('--osc'); cx.fillRect(220,330,640,640);
   cnDibujaAv(cx,a,236,346,38,true);
