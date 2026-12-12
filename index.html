@@ -292,7 +292,6 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
       <p class="dim" id="mok-p">Tu credencial está lista.</p>
       <img id="mok-img" class="mok-img" alt="Tu credencial de soci+" hidden>
       <p class="dim mok-h" id="mok-h" hidden>Mantén presionada la imagen para guardarla en tus fotos.</p>
-      <button type="button" class="btn pri" id="mok-sh" hidden>Guardar en mi teléfono</button>
       <button type="button" class="btn" id="mok-ok">Cerrar</button>
     </div>
   </div>
@@ -599,11 +598,8 @@ function mokAbre(num){ var ok=!!num, u=$('#cn-bajar');
   $('#mok-k').textContent=ok?'¡Felicitaciones!':'Credencial lista';
   $('#mok-d').textContent=ok?'Eres soci+ número':'No pudimos asignar tu número ahora.'; $('#mok-num').textContent=ok?num:''; $('#mok-num').hidden=!ok;
   $('#mok-t').textContent=ok?'Bienvenid+ a la Sociedad de Aprecio a Jirafa Ardiendo':'Inténtalo más tarde'; $('#mok-s').textContent=ok?'':'La credencial quedó sin número.'; $('#mok-s').hidden=ok; $('#mok-p').textContent=ok?'Tu credencial está lista.':'Cuando vuelvas a registrarte te asignaremos tu número.';
-  var cv=$('#cn-lienzo'), im=$('#mok-img'), sh=$('#mok-sh'), puede=false;
+  var cv=$('#cn-lienzo'), im=$('#mok-img');
   try{ im.src=cv.toDataURL('image/png'); im.hidden=false; $('#mok-h').hidden=false; }catch(e){ im.hidden=true; $('#mok-h').hidden=true; }
-  try{ puede=!!(navigator.canShare&&navigator.canShare({files:[new File([new Blob()],'c.png',{type:'image/png'})]})); }catch(e){}
-  sh.hidden=!puede;
-  sh.onclick=function(){ cv.toBlob(function(bl){ if(!bl) return; var f=new File([bl],'credencial-sociedad-jirafa-ardiendo.png',{type:'image/png'}); navigator.share({files:[f],title:'Mi credencial de soci+'}).catch(function(){}); },'image/png'); };
   var m=$('#mok'); m.hidden=false; $('#mok-ok').focus();
   function cierra(){ m.hidden=true; document.removeEventListener('keydown',tecla); m.onclick=null; if(u&&u.focus) u.focus(); }
   function tecla(e){ if(e.key==='Escape'){ cierra(); } else if(e.key==='Tab'){ var a=$('#mok-x'), b=$('#mok-ok'); if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); b.focus(); } else if(!e.shiftKey&&document.activeElement===b){ e.preventDefault(); a.focus(); } } }
