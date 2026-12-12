@@ -524,7 +524,7 @@ document.addEventListener('click',function(e){ if(!SL) return; var b=e.target.cl
   else if(b.id==='sl-deshacer'&&SL.ult){ if(SL.lista.length<MAXC&&SL.lista.indexOf(SL.ult.id)<0){ SL.lista.splice(Math.min(SL.ult.i,SL.lista.length),0,SL.ult.id); slGuarda(); slPinta(); $('#sl-msj').textContent='Listo, «'+SLI[SL.ult.id].t+'» volvió a tu lista.'; } SL.ult=null; } });
 
 /* carnet: avatares pixelados 16x16 + Proxy recortado de su imagen */
-var CN=null, cnSel=0, PX=new Image(), PXC=new Image(), LGS=new Image(), CNC={'--bg':'#000','--px':'#9dff1f','--osc':'#1a1030','--cm':'#ff2bd6','--tx':'#f2f2f2'}; PX.src='a/proxy.webp'; LGS.src='a/logo-sociedad.webp'; PXC.src='a/proxy-color.webp'; LGS.onload=function(){ if(CN) cnPinta(); }; PX.onload=PXC.onload=function(){ if(CN){ refrescaAv(); cnPinta(); } };
+var CN=null, cnSel=0, PX=new Image(), PXC=new Image(), LGS=new Image(), CNC={'--bg':'#000','--px':'#9dff1f','--osc':'#1a1030','--cm':'#ff2bd6','--tx':'#f2f2f2'}; PX.src='a/proxy.webp'; LGS.src='a/j-16bit.png'; PXC.src='a/proxy-color.webp'; LGS.onload=function(){ if(CN) cnPinta(); }; PX.onload=PXC.onload=function(){ if(CN){ refrescaAv(); cnPinta(); } };
 function gris(h){ var n=parseInt(h.slice(1),16), g=Math.round(((n>>16)&255)*.3+((n>>8)&255)*.59+(n&255)*.11); return 'rgb('+g+','+g+','+g+')'; }
 function cnDibujaAv(cx,a,x,y,P,col){
   var PXu=col?PXC:PX;
@@ -558,7 +558,7 @@ function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   cx.fillRect(46,110,W-92,6);
   cx.fillStyle=v('--osc'); cx.fillRect(66,58,52,40); cx.strokeStyle=v('--px'); cx.lineWidth=5; cx.strokeRect(68.5,60.5,47,35);
   var dy=0;
-  if(LGS.complete&&LGS.naturalWidth){ cx.drawImage(LGS,(W-220)/2,1545,220,220); }
+  if(LGS.complete&&LGS.naturalWidth){ var sc=6, lw=LGS.naturalWidth*sc, lh=LGS.naturalHeight*sc; cx.imageSmoothingEnabled=false; cx.drawImage(LGS,Math.round((W-lw)/2),1600,lw,lh); cx.imageSmoothingEnabled=true; }
   cx.textBaseline='top'; cx.fillStyle=v('--px'); cx.font='700 48px JB'; cen('SOCIEDAD DE APRECIO',170+dy); cen('A JIRAFA ARDIENDO',230+dy);
   cx.fillStyle=v('--osc'); cx.fillRect(220,330+dy,640,640);
   cnDibujaAv(cx,a,236,346+dy,38,true);
@@ -569,7 +569,6 @@ function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   var rg=$('#cn-rango').value.trim(), de=$('#cn-desde').value, ci=$('#cn-ciudad').value.trim(), ca=$('#cn-cancion').value.trim();
   var ls=[]; if(rg) ls.push('título: '+rg); ls.push(de?'escucha desde '+de:'soci+ desde '+new Date().getFullYear()); if(ci) ls.push(ci); if(ca) ls.push('canción favorita: '+ca);
   ls.forEach(function(t,i){ var f=38; cx.font='400 '+f+'px JB'; while(cx.measureText(t).width>940&&f>22){ f-=2; cx.font='400 '+f+'px JB'; } cen(t,1290+dy+i*54); });
-  cx.fillStyle=v('--cm'); cx.font='400 32px JB'; cen('ultima-version-del-mundo',1800);
   $('#cn-av-n').textContent=a.n.toLowerCase(); var mi=$('#cn-av-mini').getContext('2d'); mi.clearRect(0,0,64,64); cnDibujaAv(mi,a,0,0,4,true);
 }
 function carnet(){
