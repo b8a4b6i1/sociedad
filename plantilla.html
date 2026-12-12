@@ -128,6 +128,10 @@ p{margin:0 0 12px}
 .mok-c h2{margin:0 0 4px;font:28px 'VT323',monospace;letter-spacing:1px;line-height:1.15}
 .mok-s{font-size:17px;line-height:1.4}
 .mok-c .dim{margin:14px 0 18px!important}
+.mok-c .mok-h{margin:8px 0 14px!important}
+.mok-img{display:block;margin:12px auto 0;width:auto;max-height:230px;border:2px solid var(--lime);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+.mok-c .btn{display:block;width:100%;margin:0 0 10px}
+.mok-c .btn:last-child{margin-bottom:0}
 .cn-l{display:block;margin:14px 0 4px;font:19px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
 .ob{color:var(--mag);position:relative;top:-.3em}
 .ig{margin:22px 0 0;text-align:center}
@@ -285,7 +289,10 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
       <p class="mok-n" id="mok-num"></p>
       <h2 id="mok-t">Bienvenid+ a la Sociedad de Aprecio a Jirafa Ardiendo</h2>
       <p class="mok-s" id="mok-s" hidden></p>
-      <p class="dim" id="mok-p">Tu credencial se descargó con éxito.</p>
+      <p class="dim" id="mok-p">Tu credencial está lista.</p>
+      <img id="mok-img" class="mok-img" alt="Tu credencial de soci+" hidden>
+      <p class="dim mok-h" id="mok-h" hidden>Mantén presionada la imagen para guardarla en tus fotos.</p>
+      <button type="button" class="btn pri" id="mok-sh" hidden>Guardar en mi teléfono</button>
       <button type="button" class="btn" id="mok-ok">Cerrar</button>
     </div>
   </div>
@@ -589,9 +596,14 @@ function rpc(fn,datos){ var h={'apikey':SUPA.key,'Content-Type':'application/jso
   return fetch(SUPA.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(datos||{})}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw (j&&j.message)||r.status; return j; }); }); }
 function cnPedir(){ return rpc('pedir_numero',{p_correo:$('#cn-correo').value.trim(),p_nombre:$('#cn-nombre').value.trim(),p_ciudad:$('#cn-ciudad').value.trim()||null,p_cancion:$('#cn-cancion').value.trim()||null,p_desde:$('#cn-desde').value?+$('#cn-desde').value:null}); }
 function mokAbre(num){ var ok=!!num, u=$('#cn-bajar');
-  $('#mok-k').textContent=ok?'¡Felicitaciones!':'Credencial descargada';
+  $('#mok-k').textContent=ok?'¡Felicitaciones!':'Credencial lista';
   $('#mok-d').textContent=ok?'Eres soci+ número':'No pudimos asignar tu número ahora.'; $('#mok-num').textContent=ok?num:''; $('#mok-num').hidden=!ok;
-  $('#mok-t').textContent=ok?'Bienvenid+ a la Sociedad de Aprecio a Jirafa Ardiendo':'Inténtalo más tarde'; $('#mok-s').textContent=ok?'':'La credencial quedó sin número.'; $('#mok-s').hidden=ok; $('#mok-p').textContent=ok?'Tu credencial se descargó con éxito.':'Cuando vuelvas a registrarte te asignaremos tu número.';
+  $('#mok-t').textContent=ok?'Bienvenid+ a la Sociedad de Aprecio a Jirafa Ardiendo':'Inténtalo más tarde'; $('#mok-s').textContent=ok?'':'La credencial quedó sin número.'; $('#mok-s').hidden=ok; $('#mok-p').textContent=ok?'Tu credencial está lista.':'Cuando vuelvas a registrarte te asignaremos tu número.';
+  var cv=$('#cn-lienzo'), im=$('#mok-img'), sh=$('#mok-sh'), puede=false;
+  try{ im.src=cv.toDataURL('image/png'); im.hidden=false; $('#mok-h').hidden=false; }catch(e){ im.hidden=true; $('#mok-h').hidden=true; }
+  try{ puede=!!(navigator.canShare&&navigator.canShare({files:[new File([new Blob()],'c.png',{type:'image/png'})]})); }catch(e){}
+  sh.hidden=!puede;
+  sh.onclick=function(){ cv.toBlob(function(bl){ if(!bl) return; var f=new File([bl],'credencial-sociedad-jirafa-ardiendo.png',{type:'image/png'}); navigator.share({files:[f],title:'Mi credencial de soci+'}).catch(function(){}); },'image/png'); };
   var m=$('#mok'); m.hidden=false; $('#mok-ok').focus();
   function cierra(){ m.hidden=true; document.removeEventListener('keydown',tecla); m.onclick=null; if(u&&u.focus) u.focus(); }
   function tecla(e){ if(e.key==='Escape'){ cierra(); } else if(e.key==='Tab'){ var a=$('#mok-x'), b=$('#mok-ok'); if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); b.focus(); } else if(!e.shiftKey&&document.activeElement===b){ e.preventDefault(); a.focus(); } } }
