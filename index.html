@@ -187,6 +187,8 @@ select.vacio option{color:#000}
 .sl-b{min-width:44px;min-height:44px;background:#fff;color:var(--lime);border:2px solid #444;font:22px 'VT323',monospace;cursor:pointer;padding:0 6px}
 .sl-b:hover:not(:disabled){background:var(--lime);color:#fff}
 .sl-b:disabled{opacity:.4;cursor:default}
+.sl-b.on{background:var(--lime);color:#fff}
+.sl-b.on:hover{background:#fff;color:var(--lime)}
 .sl-l{list-style:none;margin:0;padding:0;counter-reset:s}
 .sl-l li::before{counter-increment:s;content:counter(s);width:2ch;color:var(--mag);font:20px 'VT323',monospace;text-align:right}
 .sl-vacio{color:var(--dim);margin:0}
@@ -208,6 +210,8 @@ select.vacio option{color:#000}
 .lnk{background:none;border:0;color:var(--cyan);text-decoration:underline;font:19px 'VT323',monospace;min-height:44px;cursor:pointer;justify-self:start;padding:0}
 .sl-barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:2px solid var(--lime);padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;font:20px 'VT323',monospace;color:var(--lime)}
 .sl-barra .btn{min-height:48px;font-size:20px}
+.sl-barra-i{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.sl-barra-i .lnk{font-size:17px;min-height:32px;padding:0}
 .sl-l li{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sl-l li::before{display:none!important}
 .sl-pos{width:2ch;text-align:right;color:var(--mag);font:20px 'VT323',monospace}
@@ -367,7 +371,7 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
         </div>
         <div class="sl-izq"><h2 class="sl-h">Canciones</h2><div id="sl-cat"></div></div>
       </div>
-      <div class="sl-barra" id="sl-barra" hidden><span id="sl-barra-n"></span><button type="button" class="btn pri" id="sl-ver">Ver mi lista &rarr;</button></div>
+      <div class="sl-barra" id="sl-barra" hidden><span class="sl-barra-i"><span id="sl-barra-n"></span><button type="button" class="lnk" id="sl-borrar2">Empezar de nuevo</button></span><button type="button" class="btn pri" id="sl-ver">Ver mi lista &rarr;</button></div>
     </section>
 
     <section class="pane" id="p-libro" role="tabpanel" aria-labelledby="t-libro" hidden>
@@ -440,14 +444,15 @@ var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; 
 function setlist(){ if(SL) return; SL={lista:[]};
   try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }).slice(0,MAXC); }catch(e){}
   $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-hbtn').addEventListener('click',slHistoria); $('#sl-hist').addEventListener('submit',slHistSub); $('#sl-hsin').addEventListener('click',function(){ $('#sl-hist').hidden=true; slFuentes().then(function(){ slCrea(null); }); }); $('#sl-env').addEventListener('submit',slEnviar); $('#sl-abrir').addEventListener('click',function(){ var f=$('#sl-env'); f.hidden=!f.hidden; if(!f.hidden) $('#sl-correo').focus(); }); if(typeof slPasos==='function') slPasos();
-  $('#sl-borrar').addEventListener('click',function(){ var n=SL.lista.length; if(n&&confirm('¿Empezar de nuevo? Se borrará tu lista de '+n+(n===1?' canción.':' canciones.'))){ SL.lista=[]; slGuarda(); slPinta(); } });
+  function slReset(){ var n=SL.lista.length; if(n&&confirm('¿Empezar de nuevo? Se borrará tu lista de '+n+(n===1?' canción.':' canciones.'))){ SL.lista=[]; slGuarda(); slPinta(); } }
+  $('#sl-borrar').addEventListener('click',slReset); $('#sl-borrar2').addEventListener('click',slReset);
   slPinta(); }
 function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} }
 function slCat(){ var ab={}, h='', lleno=SL.lista.length>=MAXC; $$('#sl-cat details').forEach(function(d){ ab[d.dataset.id]=d.open; });
   CATALOGO.forEach(function(a){ var en=a.c.filter(function(c){ return SL.lista.indexOf(c.id)>=0; }).length;
     h+='<details class="sl-alb" data-id="'+a.id+'"'+(ab[a.id]?' open':'')+'><summary>'+a.a+(a.y?' · '+a.y:'')+'<span class="n">'+(en?en+' / ':'')+a.c.length+'</span></summary><ul class="sl-c">';
     a.c.forEach(function(c){ var ya=SL.lista.indexOf(c.id)>=0, no=!ya&&lleno;
-      h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b" data-add="'+c.id+'" aria-label="'+(ya?'Ya está en tu lista: ':no?'Tu lista ya tiene 25 canciones: ':'Agregar ')+c.t+'"'+(ya||no?' disabled':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
+      h+='<li><span class="sl-nom">'+c.t+'</span><button type="button" class="sl-b'+(ya?' on':'')+'" '+(ya?'data-quita="':'data-add="')+c.id+'" aria-label="'+(ya?'Quitar de tu lista: ':no?'Tu lista ya tiene 25 canciones: ':'Agregar ')+c.t+'"'+(no?' disabled':'')+(ya?' title="Quitar"':'')+'>'+(ya?'\u2713':no?'\u2013':'+')+'</button></li>'; });
     h+='</ul></details>'; });
   $('#sl-cat').innerHTML=h; }
 var paso=1;
@@ -555,6 +560,7 @@ function slEnviar(e){ e.preventDefault(); var m=$('#sl-msj'), c=$('#sl-correo').
     .then(function(){ b.disabled=false; }); }
 document.addEventListener('click',function(e){ if(!SL) return; var b=e.target.closest('button'); if(!b) return;
   if(b.dataset.add&&!b.disabled){ var c=SLI[b.dataset.add]; if(SL.lista.length>=MAXC) return; SL.lista.push(c.id); slGuarda(); slPinta(); }
+  else if(b.dataset.quita){ var kq=SL.lista.indexOf(b.dataset.quita); if(kq<0) return; var qq=SL.lista.splice(kq,1)[0]; if(SL.mover===qq) SL.mover=null; slGuarda(); slPinta(); var nb2=$$('#sl-cat [data-add="'+qq+'"]')[0]; if(nb2) nb2.focus(); }
   else if(b.dataset.mv){ var i=+b.dataset.i, j=i+ +b.dataset.mv; if(j<0||j>=SL.lista.length) return; var x=SL.lista.splice(i,1)[0]; SL.lista.splice(j,0,x); SL.mover=x; slGuarda(); slPinta(); var nb=$$('#sl-lista li.mv [data-mv="'+b.dataset.mv+'"]')[0]; if(nb&&!nb.disabled) nb.focus(); else { nb=$$('#sl-lista li.mv [data-mv]:not(:disabled)')[0]; if(nb) nb.focus(); } $('#sl-msj').textContent=SLI[x].t+', posición '+(j+1)+' de '+SL.lista.length+'.'; }
   else if(b.dataset.del!==undefined){ var k=+b.dataset.del, q=SL.lista.splice(k,1)[0]; SL.ult={id:q,i:k}; if(SL.mover===q) SL.mover=null; slGuarda(); slPinta(); $('#sl-msj').innerHTML='Quitaste «'+SLI[q].t+'». <button type="button" class="lnk" id="sl-deshacer">Deshacer</button>'; }
   else if(b.id==='sl-deshacer'&&SL.ult){ if(SL.lista.length<MAXC&&SL.lista.indexOf(SL.ult.id)<0){ SL.lista.splice(Math.min(SL.ult.i,SL.lista.length),0,SL.ult.id); slGuarda(); slPinta(); $('#sl-msj').textContent='Listo, «'+SLI[SL.ult.id].t+'» volvió a tu lista.'; } SL.ult=null; } });
