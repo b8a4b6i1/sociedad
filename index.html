@@ -270,10 +270,10 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
       <div class="carnet">
         <div>
           <label class="cn-l" for="cn-nombre">nombre o apodo <span class="ob" aria-hidden="true">*</span></label>
-          <input id="cn-nombre" type="text" maxlength="28" autocomplete="nickname" required aria-required="true" placeholder="como quieres aparecer">
+          <input id="cn-nombre" type="text" maxlength="28" autocomplete="nickname" required aria-required="true">
           <p class="cn-err" id="cn-err-nombre" hidden></p>
           <label class="cn-l" for="cn-correo">correo <span class="ob" aria-hidden="true">*</span></label>
-          <input id="cn-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="cn-aviso" placeholder="tu@correo.cl">
+          <input id="cn-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" required aria-required="true" aria-describedby="cn-aviso">
           <p class="cn-err" id="cn-err-correo" hidden></p>
           <p class="cn-aviso" id="cn-aviso">Tu correo no se comparte con nadie. Lo usamos solo para mantener el contacto con quienes integran la Sociedad de Aprecio a Jirafa Ardiendo, y para que recuperes tu número si vuelves.</p>
           <label class="cn-l" for="cn-ciudad">ciudad</label>
@@ -307,13 +307,13 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
             <button type="button" class="btn pri" id="sl-abrir">Enviar a Jirafa Ardiendo</button>
             <form class="sl-env" id="sl-env" novalidate hidden><label for="sl-correo">Correo de tu credencial</label>
               <p class="dim" id="sl-env-a">Solo soci+s con credencial. Si envías otra lista, reemplaza la anterior.</p>
-              <input id="sl-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-env-a" placeholder="tu@correo.cl">
+              <input id="sl-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-env-a">
               <button type="submit" class="btn pri" id="sl-enviar">Enviar mi lista</button></form>
             <p class="sl-t">También puedes</p>
             <div class="sl-acc"><button type="button" class="btn sec" id="sl-compartir">Compartir</button><button type="button" class="btn sec" id="sl-hbtn">Compartir en historia</button><button type="button" class="btn sec" id="sl-img">Descargar imagen</button><button type="button" class="btn sec" id="sl-copiar">Copiar</button></div>
             <form class="sl-env" id="sl-hist" novalidate hidden><label for="sl-hcorreo">Correo de tu credencial</label>
               <p class="dim" id="sl-hist-a">Para poner tu nombre y tu código en la historia. Solo se usa para eso.</p>
-              <input id="sl-hcorreo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-hist-a" placeholder="tu@correo.cl">
+              <input id="sl-hcorreo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-hist-a">
               <button type="submit" class="btn pri" id="sl-hgo">Crear historia</button>
               <button type="button" class="lnk" id="sl-hsin">Hacerla sin mi nombre</button></form>
             <button type="button" class="lnk" id="sl-borrar">Vaciar lista</button>
