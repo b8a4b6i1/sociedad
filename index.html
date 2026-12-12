@@ -548,7 +548,6 @@ function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   var cv=$('#cn-lienzo'), cx=cv.getContext('2d'), v=function(n){ return CNC[n]; };
   var W=1080, H=1920, nom=($('#cn-nombre').value||'').trim(), a=CN[cnSel], h=cnNum((nom||'anónimo')+a.n.replace(/\+/g,'x')), cen=function(t,y){ cx.fillText(t,(W-cx.measureText(t).width)/2,y); };
   cx.fillStyle=v('--bg'); cx.fillRect(0,0,W,H);
-  cx.strokeStyle=v('--px'); cx.lineWidth=6; cx.setLineDash([18,14]); cx.strokeRect(40,40,W-80,H-80); cx.setLineDash([]);
   cx.textBaseline='top'; cx.fillStyle=v('--px'); cx.font='700 46px JB'; cen('SOCIEDAD DE APRECIO',170); cen('A JIRAFA ARDIENDO',228);
   cx.fillStyle=v('--osc'); cx.fillRect(220,330,640,640);
   cnDibujaAv(cx,a,236,346,38,true);
@@ -559,7 +558,6 @@ function cnPinta(){ /* carnet vertical 9:16 (1080 × 1920) para historias */
   var rg=$('#cn-rango').value.trim(), de=$('#cn-desde').value, ci=$('#cn-ciudad').value.trim(), ca=$('#cn-cancion').value.trim();
   var ls=[]; if(rg) ls.push('título: '+rg); ls.push(de?'escucha desde '+de:'soci+ desde '+new Date().getFullYear()); if(ci) ls.push(ci); if(ca) ls.push('canción favorita: '+ca);
   ls.forEach(function(t,i){ var f=36; cx.font='400 '+f+'px JB'; while(cx.measureText(t).width>940&&f>22){ f-=2; cx.font='400 '+f+'px JB'; } cen(t,1290+i*52); });
-  cx.fillStyle=v('--px'); for(var k=0;k<40;k++){ if((h>>(k%30))&1||k%5===0) cx.fillRect(180+k*18,1540,(k%3?7:12),110); }
   cx.fillStyle=v('--cm'); cx.font='400 30px JB'; cen('ultima-version-del-mundo',1720);
   $('#cn-av-n').textContent=a.n.toLowerCase(); var mi=$('#cn-av-mini').getContext('2d'); mi.clearRect(0,0,64,64); cnDibujaAv(mi,a,0,0,4,true);
 }
