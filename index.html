@@ -527,7 +527,7 @@ function cnDibujaAv(cx,a,x,y,P,col){
 }
 function refrescaAv(){ $$('.cn-av button').forEach(function(b){ var c=b.firstChild, cx=c.getContext('2d'); cx.clearRect(0,0,64,64); cnDibujaAv(cx,CN[+b.dataset.i],0,0,4,true); }); }
 function cnNum(n){ var h=0; for(var i=0;i<n.length;i++) h=(h*31+n.charCodeAt(i))>>>0; return h; }
-var RANGOS=['fan de primera fila','guardian+ de la falla','coleccionista de errores','patinador+ honorari+','escucha nocturna','fundador+ del ruido','archivista de casetes','testigo del glitch'];
+var RANGOS=['fan de primera fila','coleccionista de errores','escucha nocturna','fundador+ del ruido','amante del glitch','sobreviviente del mundo'];
 /* número de soci+: lo entrega Supabase (JA-0001…); el mismo correo recupera el mismo número */
 var SUPA={url:'https://leaauthvoyovzofsatap.supabase.co',key:'sb_publishable_PHm12tyXfELo8RMSjY6NLA_AMPVCbCx'}; /* clave pública (publishable) */
 var cnNumero=null; try{ cnNumero=localStorage.getItem('uvdm-socix'); }catch(e){}
