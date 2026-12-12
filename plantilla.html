@@ -125,7 +125,7 @@ p{margin:0 0 12px}
 .mok-c p{margin:0 0 6px}
 .mok-k{font:30px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
 .mok-n{font:56px 'VT323',monospace;letter-spacing:2px;line-height:1.05;color:var(--lime);margin:2px 0 14px!important}
-.mok-c h2{margin:0 0 4px;font:34px 'VT323',monospace;letter-spacing:1px}
+.mok-c h2{margin:0 0 4px;font:28px 'VT323',monospace;letter-spacing:1px;line-height:1.15}
 .mok-s{font-size:17px;line-height:1.4}
 .mok-c .dim{margin:14px 0 18px!important}
 .cn-l{display:block;margin:14px 0 4px;font:19px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
@@ -277,11 +277,11 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
     <div class="win-title"><button type="button" class="win-close mok-x" id="mok-x" aria-label="Cerrar"></button><span class="win-bars"></span><span class="win-name">credencial.txt</span><span class="win-bars"></span></div>
     <div class="mok-c">
       <p class="mok-k" id="mok-k">¡Felicitaciones!</p>
-      <p id="mok-d">Eres soci+ n.º</p>
+      <p id="mok-d">Eres soci+ número</p>
       <p class="mok-n" id="mok-num"></p>
-      <h2 id="mok-t">Bienvenid+</h2>
-      <p class="mok-s" id="mok-s">a la Sociedad de Aprecio a Jirafa Ardiendo</p>
-      <p class="dim" id="mok-p">Tu credencial se descargó.</p>
+      <h2 id="mok-t">Bienvenid+ a la Sociedad de Aprecio a Jirafa Ardiendo</h2>
+      <p class="mok-s" id="mok-s" hidden></p>
+      <p class="dim" id="mok-p">Tu credencial se descargó con éxito.</p>
       <button type="button" class="btn" id="mok-ok">Cerrar</button>
     </div>
   </div>
@@ -584,8 +584,8 @@ function rpc(fn,datos){ var h={'apikey':SUPA.key,'Content-Type':'application/jso
 function cnPedir(){ return rpc('pedir_numero',{p_correo:$('#cn-correo').value.trim(),p_nombre:$('#cn-nombre').value.trim(),p_ciudad:$('#cn-ciudad').value.trim()||null,p_cancion:$('#cn-cancion').value.trim()||null,p_desde:$('#cn-desde').value?+$('#cn-desde').value:null}); }
 function mokAbre(num){ var ok=!!num, u=$('#cn-bajar');
   $('#mok-k').textContent=ok?'¡Felicitaciones!':'Credencial descargada';
-  $('#mok-d').textContent=ok?'Eres soci+ n.º':'No pudimos asignar tu número ahora.'; $('#mok-num').textContent=ok?num:''; $('#mok-num').hidden=!ok;
-  $('#mok-t').textContent=ok?'Bienvenid+':'Inténtalo más tarde'; $('#mok-s').textContent=ok?'a la Sociedad de Aprecio a Jirafa Ardiendo':'La credencial quedó sin número.'; $('#mok-p').textContent=ok?'Tu credencial se descargó.':'Cuando vuelvas a registrarte te asignaremos tu número.';
+  $('#mok-d').textContent=ok?'Eres soci+ número':'No pudimos asignar tu número ahora.'; $('#mok-num').textContent=ok?num:''; $('#mok-num').hidden=!ok;
+  $('#mok-t').textContent=ok?'Bienvenid+ a la Sociedad de Aprecio a Jirafa Ardiendo':'Inténtalo más tarde'; $('#mok-s').textContent=ok?'':'La credencial quedó sin número.'; $('#mok-s').hidden=ok; $('#mok-p').textContent=ok?'Tu credencial se descargó con éxito.':'Cuando vuelvas a registrarte te asignaremos tu número.';
   var m=$('#mok'); m.hidden=false; $('#mok-ok').focus();
   function cierra(){ m.hidden=true; document.removeEventListener('keydown',tecla); m.onclick=null; if(u&&u.focus) u.focus(); }
   function tecla(e){ if(e.key==='Escape'){ cierra(); } else if(e.key==='Tab'){ var a=$('#mok-x'), b=$('#mok-ok'); if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); b.focus(); } else if(!e.shiftKey&&document.activeElement===b){ e.preventDefault(); a.focus(); } } }
