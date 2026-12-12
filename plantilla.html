@@ -107,6 +107,14 @@ p{margin:0 0 12px}
 .acta .firma{color:var(--dim);font-size:14px}
 /* formularios */
 .carnet{display:grid;gap:20px}
+.cb{position:relative}
+.cb input{padding-right:58px}
+.cb-b{position:absolute;right:2px;top:2px;width:48px;height:44px;min-height:0;padding:0;margin:0;border:0;border-left:2px solid var(--lime);border-radius:0;background:#fff;color:#000;font:20px 'Share Tech Mono',monospace;cursor:pointer;box-shadow:none}
+.cb-l{position:absolute;left:0;right:0;top:100%;z-index:6;margin:0;padding:0;list-style:none;background:#fff;border:2px solid var(--lime);border-top:0;max-height:264px;overflow:auto}
+.cb-l[hidden]{display:none}
+.cb-l li{padding:12px;min-height:44px;box-sizing:border-box;border-top:1px solid #bbb;color:#000;font:16px 'Share Tech Mono',monospace;cursor:pointer}
+.cb-l li:first-child{border-top:0}
+.cb-l li:hover,.cb-l li:focus{background:#000;color:#fff;outline:0}
 .cn-l{display:block;margin:14px 0 4px;font:19px 'VT323',monospace;letter-spacing:1px;color:var(--lime)}
 .ob{color:var(--mag);position:relative;top:-.3em}
 .ig{margin:22px 0 0;text-align:center}
@@ -292,8 +300,7 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
           <label class="cn-l" for="cn-cancion">canción favorita de Jirafa Ardiendo</label>
           <input id="cn-cancion" type="text" maxlength="60" autocomplete="off">
           <label class="cn-l" for="cn-rango">título de soci+</label>
-          <input id="cn-rango" type="text" maxlength="40" autocomplete="off" placeholder="inventa o elige uno" list="cn-titulos">
-          <datalist id="cn-titulos"><option value="Cazador+ de tesoros"><option value="Guardián+ de la madriguera"><option value="Oyente de madrugada"><option value="Soci+ de la primera hora"><option value="Jirafa de guardia"><option value="Apreciador+ oficial"><option value="Coleccionista de láminas"><option value="Vecin+ de Proxy"></datalist>
+          <div class="cb" id="cb-rango"><input id="cn-rango" type="text" maxlength="40" autocomplete="off" placeholder="inventa o elige uno" role="combobox" aria-expanded="false" aria-controls="cb-lista" aria-autocomplete="none"><button type="button" class="cb-b" id="cb-btn" aria-label="Ver títulos sugeridos" aria-expanded="false" aria-controls="cb-lista">▾</button><ul class="cb-l" id="cb-lista" role="listbox" hidden><li role="option" tabindex="-1">fan de primera fila</li><li role="option" tabindex="-1">coleccionista de errores</li><li role="option" tabindex="-1">escucha nocturna</li><li role="option" tabindex="-1">fundador+ del ruido</li><li role="option" tabindex="-1">amante del glitch</li><li role="option" tabindex="-1">sobreviviente del mundo</li><li role="option" tabindex="-1">cazador+ de tesoros</li><li role="option" tabindex="-1">guardián+ de la madriguera</li><li role="option" tabindex="-1">oyente de madrugada</li></ul></div>
           <details class="cn-sel" id="cn-sel"><summary class="cn-l" id="cn-elige"><canvas id="cn-av-mini" width="64" height="64" aria-hidden="true"></canvas><span>avatar: <b id="cn-av-n"></b></span><span class="cn-cambia">[ cambiar ]</span></summary><div class="cn-grupos"></div></details>
         </div>
         <div class="vista">
@@ -582,6 +589,14 @@ function carnet(){
       var c=document.createElement('canvas'); c.width=c.height=64; var cx=c.getContext('2d'); cnDibujaAv(cx,a,0,0,4,true); b.appendChild(c);
       b.addEventListener('click',function(){ cnSel=i; $$('.cn-av button').forEach(function(x){ x.setAttribute('aria-checked',+x.dataset.i===i); }); cnPinta(); var d=$('#cn-sel'); d.open=false; d.querySelector('summary').focus(); });
       cajas[cat].appendChild(b); });
+  (function(){ var cb=$('#cb-rango'), inp=$('#cn-rango'), btn=$('#cb-btn'), ul=$('#cb-lista');
+    function abre(v){ ul.hidden=!v; inp.setAttribute('aria-expanded',v?'true':'false'); btn.setAttribute('aria-expanded',v?'true':'false'); }
+    btn.addEventListener('click',function(){ abre(ul.hidden); });
+    $$('#cb-lista li').forEach(function(li){ li.addEventListener('click',function(){ inp.value=li.textContent; abre(false); inp.dispatchEvent(new Event('input',{bubbles:true})); inp.focus(); }); li.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); li.click(); } else if(e.key==='ArrowDown'&&li.nextElementSibling){ e.preventDefault(); li.nextElementSibling.focus(); } else if(e.key==='ArrowUp'){ e.preventDefault(); (li.previousElementSibling||inp).focus(); } }); });
+    inp.addEventListener('keydown',function(e){ if(e.key==='ArrowDown'){ e.preventDefault(); abre(true); ul.firstElementChild.focus(); } });
+    document.addEventListener('click',function(e){ if(!cb.contains(e.target)) abre(false); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ul.hidden){ abre(false); inp.focus(); } });
+  })();
     ['#cn-nombre','#cn-ciudad','#cn-cancion','#cn-rango'].forEach(function(q){ $(q).addEventListener('input',cnPinta); });
     $('#cn-desde').addEventListener('change',function(){ this.classList.toggle('vacio',!this.value); cnPinta(); });
     $('#cn-bajar').addEventListener('click',function(){
