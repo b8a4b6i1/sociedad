@@ -205,6 +205,9 @@ select.vacio option{color:#000}
 .sl-fin{margin-top:18px;border-top:2px dashed var(--lime);padding-top:16px;display:grid;gap:12px}
 .sl-fin .btn{min-height:52px;font-size:21px;width:100%;box-sizing:border-box}
 .sl-fin .sl-env{margin:0;border:0;padding:0}
+.sl-ok{background:#f3f3f3;border:2px solid var(--lime);padding:14px 16px;font:22px/1.35 'VT323',monospace;letter-spacing:1px;color:var(--txt)}
+.sl-ok p{margin:0}
+.sl-ok:empty{display:none}
 .sl-reset{margin-top:28px;border-top:2px dashed #444;padding-top:16px}
 .sl-reset[hidden]{display:none!important}
 .sl-reset .btn{min-height:48px;font-size:19px;width:100%;box-sizing:border-box}
@@ -364,6 +367,7 @@ body.arrastrando{cursor:grabbing}body.arrastrando *{cursor:grabbing!important}
               <p class="dim" id="sl-env-a">Solo soci+s con credencial. Si envías otra lista, reemplaza la anterior.</p>
               <input id="sl-correo" type="email" maxlength="80" autocomplete="email" inputmode="email" aria-describedby="sl-env-a">
               <button type="submit" class="btn pri" id="sl-enviar">Enviar mi lista</button></form>
+            <div class="sl-ok" id="sl-ok" role="status"></div>
             <p class="sl-t">También puedes</p>
             <div class="sl-acc"><button type="button" class="btn sec" id="sl-compartir">Compartir</button><button type="button" class="btn sec" id="sl-hbtn">Compartir en historia</button><button type="button" class="btn sec" id="sl-img">Descargar imagen</button><button type="button" class="btn sec" id="sl-copiar">Copiar</button></div>
             <form class="sl-env" id="sl-hist" novalidate hidden><label for="sl-hcorreo">Correo de tu credencial</label>
@@ -449,11 +453,11 @@ function fm(s){ var h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; retur
 var SLI={}; CATALOGO.forEach(function(a){ a.c.forEach(function(c){ SLI[c.id]=c; }); });
 function setlist(){ if(SL) return; SL={lista:[]};
   try{ var g=JSON.parse(localStorage.getItem(SLK)||'{}'); if(Array.isArray(g.lista)) SL.lista=g.lista.filter(function(i){ return SLI[i]; }).slice(0,MAXC); }catch(e){}
-  $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-hbtn').addEventListener('click',slHistoria); $('#sl-hist').addEventListener('submit',slHistSub); $('#sl-hsin').addEventListener('click',function(){ $('#sl-hist').hidden=true; slFuentes().then(function(){ slCrea(null); }); }); $('#sl-env').addEventListener('submit',slEnviar); $('#sl-abrir').addEventListener('click',function(){ var f=$('#sl-env'); f.hidden=!f.hidden; if(!f.hidden) $('#sl-correo').focus(); }); if(typeof slPasos==='function') slPasos();
+  $('#sl-copiar').addEventListener('click',slCopia); $('#sl-compartir').addEventListener('click',slCompartir); $('#sl-img').addEventListener('click',slImagen); $('#sl-hbtn').addEventListener('click',slHistoria); $('#sl-hist').addEventListener('submit',slHistSub); $('#sl-hsin').addEventListener('click',function(){ $('#sl-hist').hidden=true; slFuentes().then(function(){ slCrea(null); }); }); $('#sl-env').addEventListener('submit',slEnviar); $('#sl-abrir').addEventListener('click',function(){ var f=$('#sl-env'); f.hidden=!f.hidden; if(!f.hidden){ $('#sl-ok').textContent=''; $('#sl-correo').focus(); } }); if(typeof slPasos==='function') slPasos();
   function slReset(){ var n=SL.lista.length; if(n&&confirm('¿Empezar de nuevo? Se borrará tu lista de '+n+(n===1?' canción.':' canciones.'))){ SL.lista=[]; slGuarda(); slPinta(); } }
   $('#sl-borrar').addEventListener('click',slReset); $('#sl-borrar2').addEventListener('click',slReset);
   slPinta(); }
-function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} }
+function slGuarda(){ try{ localStorage.setItem(SLK,JSON.stringify(SL)); }catch(e){} var o=$('#sl-ok'); if(o) o.textContent=''; }
 function slCat(){ var ab={}, h='', lleno=SL.lista.length>=MAXC; $$('#sl-cat details').forEach(function(d){ ab[d.dataset.id]=d.open; });
   CATALOGO.forEach(function(a){ var en=a.c.filter(function(c){ return SL.lista.indexOf(c.id)>=0; }).length;
     h+='<details class="sl-alb" data-id="'+a.id+'"'+(ab[a.id]?' open':'')+'><summary>'+a.a+(a.y?' · '+a.y:'')+'<span class="n">'+(en?en+' / ':'')+a.c.length+'</span></summary><ul class="sl-c">';
@@ -560,8 +564,12 @@ function slEnviar(e){ e.preventDefault(); var m=$('#sl-msj'), c=$('#sl-correo').
   if(!SL.lista.length){ m.textContent='Elige al menos una canción.'; return; }
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c)){ m.textContent='Revisa tu correo, parece incompleto.'; $('#sl-correo').focus(); return; }
   b.disabled=true; m.textContent='Enviando…';
-  rpc('enviar_setlist',{p_correo:c,p_ids:SL.lista.slice(),p_titulos:SL.lista.map(function(i){ return SLI[i].t; })})
-    .then(function(n){ m.textContent='Listo, '+n+'. Tu lista llegó a Jirafa Ardiendo. Si envías otra, reemplaza esta.'; })
+  $('#sl-ok').textContent='';
+  Promise.race([rpc('enviar_setlist',{p_correo:c,p_ids:SL.lista.slice(),p_titulos:SL.lista.map(function(i){ return SLI[i].t; })}),
+    new Promise(function(r,x){ setTimeout(function(){ x('tiempo'); },15000); })])
+    .then(function(n){ if(!/^JA-\d{4,}$/.test(String(n))) throw 'respuesta'; m.textContent=''; $('#sl-env').hidden=true;
+      var o=$('#sl-ok'); o.innerHTML='<p>Tu setlist llegó a la banda.</p><p>Gracias por colaborar.</p>';
+      try{ o.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); }catch(x){} })
     .catch(function(er){ if(String(er).indexOf('no-socix')>=0){ m.innerHTML='Ese correo no tiene credencial. <a href="#carnet" data-ir="carnet">Saca tu credencial</a> y vuelve a enviar.'; } else m.textContent='No pudimos enviar tu lista ahora. Inténtalo más tarde.'; })
     .then(function(){ b.disabled=false; }); }
 document.addEventListener('click',function(e){ if(!SL) return; var b=e.target.closest('button'); if(!b) return;
